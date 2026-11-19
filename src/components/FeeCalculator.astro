@@ -206,11 +206,11 @@ btn.addEventListener('click', async () => {
     const fmtPct = (v: number) => v.toFixed(4) + '%';
 
     // Oracle response shape: data.fees.{core,fx,esg,license,total}.{bps,pct,usd}
-    // bps fields are already in basis-points (85 = 0.85%)
-    // pct fields are already in percent    (1.385 = 1.385%)
+    // bps fields are already in basis-points (150 = 1.50%)
+    // pct fields are already in percent    (2.035 = 2.035%)
     const f = data.fees ?? {};
-    const coreUsd  = f.core?.usd    ?? amount * 0.0085;
-    const corePct  = f.core?.bps    != null ? f.core.bps / 100  : 0.85;
+    const coreUsd  = f.core?.usd    ?? amount * 0.015;
+    const corePct  = f.core?.bps    != null ? f.core.bps / 100  : 1.50;
     const fxUsd    = f.fx?.usd      ?? (hasFx ? amount * 0.004 : 0);
     const fxPct    = f.fx?.bps      != null ? f.fx.bps / 100    : (hasFx ? 0.40 : 0);
     const esgUsd   = f.esg?.usd     ?? amount * ((100 - esg) / 20000);

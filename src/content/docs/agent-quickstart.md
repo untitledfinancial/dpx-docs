@@ -496,7 +496,7 @@ Every settlement records a structured CoT trace — five reasoning steps the AI 
 
 Steps are also written to the `cot_steps` D1 table keyed by `settlement_id`, making each AI decision fully auditable by compliance officers without replaying the original transaction.
 
-This satisfies MiCA Art. 13 explainability requirements: each decision has a machine-generated, step-by-step justification traceable to specific signals.
+Each decision has a machine-generated, step-by-step justification traceable to specific signals. This can support your own explainability and audit documentation; it is not a MiCA certification.
 
 ---
 

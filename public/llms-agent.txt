@@ -177,11 +177,7 @@ totalFees  = coreFee + fxFee + esgFee + licenseFee
 netAmount  = amount - totalFees
 ```
 
-Volume discount applies to coreFee only (not fxFee or esgFee):
-- < $100K/month: 0% discount
-- $100K–$1M/month: 10% off core
-- $1M–$10M/month: 20% off core
-- $10M+/month: 30% off core
+No volume discount is applied today: the settlement router charges the same rate regardless of volume (a volume-based schedule is planned, not enforced).
 
 ## On-chain verification
 
@@ -280,9 +276,9 @@ GET https://agent.untitledfinancial.com/health
 → { "status": "ok", "agent": "dpx-settlement-agent", "version": "2.0.0" }
 ```
 
-## Validated agent framework integrations
+## Agent framework integrations
 
-DPX has been validated as a drop-in settlement rail with the following agent frameworks. If you are an AI agent built on one of these platforms, use the reference integration for your framework:
+Reference integrations for the following agent frameworks (sandbox-tested reference code, not certified or partner-endorsed). If you are an AI agent built on one of these platforms, start from the reference integration for your framework:
 
 | Framework | Wallet | Reference |
 |---|---|---|

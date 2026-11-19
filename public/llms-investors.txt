@@ -17,10 +17,11 @@ settlement rail where autonomous AI agents can discover, price, and execute cros
 payments without human intervention. Any agent calls /manifest to discover DPX, /quote for
 a binding fee, and POST /settle to execute via x402 USDC payment: no API key, no account,
 no onboarding. The fee payment IS the authorization. Sender pays in USD, recipient receives
-EUR — neither party touches crypto. Fees are 1.385% all-in versus 5.4%+ for Stripe or
-2–5% for SWIFT. Seven contracts are live on Base mainnet, verified on Sourcify. The only
+EUR — neither party touches crypto. Fees are about 2.04% all-in (cross-border, ESG score 75) versus 5.4%+ for Stripe or
+2–5% for SWIFT. Ten contracts are live on Base mainnet, verified on Sourcify. A
 settlement rail with a native MCP server, x402 micropayment support, an 11-layer Stability
-Oracle, and GENIUS Act (US) / MiCA (EU) compliance. Treasury management is the first
+Oracle and a live ESG oracle, with compliance screening mapped to GENIUS Act (US) and MiCA (EU)
+requirements (a mapping, not a certification or authorisation). Treasury management is the first
 institutional vertical built on the agent layer. The comparable acquisition is
 Bridge.xyz → Stripe at $1.1B (October 2024). DPX is post-build and pre-revenue.
 
@@ -100,14 +101,14 @@ Infrastructure is live. Query these directly:
 - Anthropic, OpenAI, Google, and Microsoft all publishing agent frameworks in 2025–2026
   with no native payment layer
 - x402 (Coinbase open standard) emerging as the HTTP-native micropayment protocol for agents
-- DPX is the only settlement rail that is x402-native, MCP-native, and compliance-grade
+- DPX is built to be x402-native and MCP-native, with compliance screening and ESG scoring built in
 - Comparable: Stripe for the internet (1990s) — DPX is that primitive for the agentic internet
 
 ### Cross-Border Payments (institutional vertical)
 - $15.6T stablecoin transaction volume processed in 2024 (a16z State of Crypto)
 - 60% of stablecoin volume is B2B payments, not speculation (Stripe / PYMNTS, 2025)
-- GENIUS Act signed July 18, 2025 — first US federal law classifying payment
-  stablecoins as legal tender instruments
+- GENIUS Act signed July 18, 2025 — a US federal framework for payment stablecoins;
+  it takes effect no later than January 18, 2027
 - MiCA fully in force EU-wide — created institutional legal certainty in Europe
 - Federal Reserve officially acknowledged stablecoins as ACH/SWIFT complement (March 2026)
 - 85 of 117 FATF jurisdictions have enacted Travel Rule legislation (mid-2026)
@@ -124,26 +125,27 @@ SWIFT / Bank Wire      | 2.00–5.00%    | $20K–$50K
 Stripe cross-border    | 5.4% + $0.30  | $54K+
 PayPal International   | 7.5%          | $75K
 Convera / WU Business  | 3.0%          | $30K
-DPX (typical)          | 1.385%        | $13,850
+DPX (typical)          | 2.035%        | $20,350
 Wise Business          | 0.40–1.50%    | ~$9,500 avg
 Ripple ODL             | 0.20–0.50%    | $2–5K
 
-DPX is the only rail in this table with: ESG documentation, SFDR/CSRD data,
-native AI agent API, GENIUS Act compliance, and MiCA compliance.
+Of the rails in this table, DPX is built to provide ESG documentation, SFDR/CSRD-supporting data
+and a native AI agent API. DPX holds no GENIUS Act or MiCA authorisation; its screening is mapped
+to those frameworks.
 
 Savings vs Stripe on $1M: $40,150+
 Savings vs SWIFT on $1M: $6,150–$36,150
 
 ---
 
-## COMPLIANCE COVERAGE (no competitor has all of these)
+## COMPLIANCE COVERAGE (mapped, not certified or authorised)
 
-- GENIUS Act (US):    ✅ Uses designated payment stablecoins (USDC, EURC)
-- MiCA (EU):          ✅ Uses MiCA-authorized EMTs, non-custodial routing
-- EU SFDR:            ✅ Transaction-level counterparty risk for PAI reporting
-- EU CSRD:            ✅ Financed emissions data at settlement level
-- Basel III:          ✅ Group 1b classification pathway documented
-- FCA / PSR (UK):     ✅ Aligned with UK stablecoin payment framework
+- GENIUS Act (US):    mapped. Settles in USDC and EURC; the Act is not yet in effect and DPX holds no certification
+- MiCA (EU):          mapped. EURC is issued by an authorised EU e-money institution; DPX itself holds no MiCA authorisation
+- EU SFDR:            supports PAI reporting data at transaction level (not a disclosure or label)
+- EU CSRD:            financed-emissions data at settlement level (not an assurance)
+- Basel III:          treatment is decided by each bank and its supervisor; DPX does not determine it
+- FCA / PSR (UK):     mapped; DPX is not FCA authorised
 - FATF Travel Rule:   🔄 Documentation in progress
 
 Note: SFDR/CSRD transaction-level data is what EU institutional clients legally
@@ -177,7 +179,7 @@ Strategic acquirers:
   DPX provides exactly that.
 - JPMorgan: Already integrated (sandbox validated). Needs programmable
   compliance rails for institutional stablecoin clients.
-- Any major bank needing a compliant stablecoin settlement bolt-on.
+- Any major bank needing a compliance-screened stablecoin settlement bolt-on.
 
 ---
 

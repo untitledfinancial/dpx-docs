@@ -1,6 +1,6 @@
 # DPX — For Compliance and Regulatory Teams
 
-> DPX generates automatic, on-chain ESG documentation with every settlement — verifiable on Base Blockscout, scored from eight institutional sources, accepted by CSRD/SFDR auditors. Every settlement is traceable, auditable, and regulatory-ready without manual reporting.
+> DPX generates automatic, on-chain ESG documentation with every settlement — verifiable on Base Blockscout and scored from eight institutional sources. Every settlement is traceable and auditable. DPX data is an input to your own CSRD/SFDR reporting; it is not an assurance, a disclosure or a regulatory label, and no auditor or regulator has endorsed it.
 
 ## The compliance problem DPX solves
 
@@ -17,29 +17,29 @@ DPX answers that question automatically. Every settlement generates:
 ### European Union
 
 **MiCA (Markets in Crypto-Assets Regulation)**
-DPX settles in regulated stablecoins (USDC, EURC) issued by entities operating under MiCA Article 36 requirements. EURC (Euro Coin) is issued by Circle Europe SAS, licensed under MiCA. Settlement documentation available for MiCA Article 23 reporting.
+DPX settles in USDC and EURC. EURC (Euro Coin) is issued by Circle Internet Financial Europe SAS, a French-authorised e-money institution, as a MiCA e-money token. DPX itself holds no MiCA authorisation and is not a crypto-asset service provider; treat it as pre-authorisation infrastructure. Settlement records are available as input to your own reporting.
 
 **CSRD (Corporate Sustainability Reporting Directive)**
-DPX ESG documentation directly addresses CSRD Article 8 (Taxonomy Regulation) disclosure requirements for corporate treasury operations. On-chain settlement records are machine-readable and auditor-accessible via Base Blockscout. ESG scoring methodology available under NDA to approved institutional partners.
+DPX ESG data can inform the Taxonomy Regulation Article 8 disclosures that CSRD-reporting companies make; it does not itself satisfy them. On-chain settlement records are machine-readable and auditor-accessible via Base Blockscout. ESG scoring methodology is proprietary.
 
 **SFDR (Sustainable Finance Disclosure Regulation)**
 ESG impact data aligns with SFDR Principal Adverse Impact (PAI) indicators. Impact pool allocations are verifiable: Ocean Conservation (TCFD, GFANZ, SFDR PAI), Renewable Energy (IRA, GFANZ, SFDR PAI), Forest Preservation (TCFD, UN PRI, CSRD/ESRS), Climate Action (Paris Agreement, SFDR), Clean Water (UN SDG 6, OHCHR).
 
 **DORA (Digital Operational Resilience Act)**
-DPX infrastructure runs on Cloudflare Workers — globally distributed, SOC 2 Type II certified. Oracle updates are logged with full provenance. Circuit breakers prevent automated on-chain actions during extreme instability. All system events are timestamped and auditable.
+DPX infrastructure runs on Cloudflare Workers, a platform that holds its own SOC 2 Type II report. DPX itself holds no SOC 2 or ISO 27001 attestation. Oracle updates are logged with full provenance. Circuit breakers prevent automated on-chain actions during extreme instability. All system events are timestamped and auditable.
 
 ### United Kingdom
 
 **FCA Payment Services Regulation (PSR)**
-DPX is positioned as protocol infrastructure — not a payment service provider, not a money transmitter. The rail connects regulated entities at both ends; DPX does not hold funds in transit. Legal opinion available on request.
+DPX is positioned as protocol infrastructure — not a payment service provider, not a money transmitter. DPX is not authorised by the FCA. The rail connects regulated entities at both ends; DPX does not hold funds in transit. No regulator has ruled on this classification.
 
 **PRA Basel III Group 1b**
-Stablecoin assets used in DPX settlement (USDC, EURC) qualify for Group 1b treatment under the Basel Committee's crypto-asset standard. Settlement documentation supports capital adequacy reporting.
+Under the Basel Committee's crypto-asset standard, a stablecoin can be treated as Group 1b only if it meets the classification conditions (including a redemption-risk assessment and a regulated, supervised issuer). Each bank classifies its own exposures and its supervisor decides how the standard applies in its jurisdiction. DPX does not determine the Basel treatment of USDC, EURC or any other asset.
 
 ### United States
 
 **OCC Interpretive Letters**
-DPX aligns with OCC's 2021 interpretive letters permitting national banks to use stablecoin networks for payment activities. DPX is infrastructure — not a bank, not holding customer funds.
+The OCC's 2021 interpretive letters addressed national banks' use of stablecoin networks for payment activities. DPX is designed for use within that context; it is infrastructure — not a bank, and does not hold customer funds. Banks should take their own legal advice.
 
 **FinCEN / Money Services Business**
 DPX does not hold or transmit funds. The router contract moves tokens from sender to recipient in a single atomic transaction. The protocol does not custody assets at any point. This is the SWIFT model: DPX is the messaging and routing layer; regulated entities at the edges handle fiat conversion.

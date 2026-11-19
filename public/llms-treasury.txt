@@ -10,7 +10,7 @@ A multinational moves funds between its own subsidiaries. Both sides are control
 - ESG documentation is generated on-chain with each settlement
 - The saving vs. bank wire is immediate and measurable at any volume
 
-At $10M/month intercompany volume (Sovereign tier), DPX costs 1.130% all-in vs. 2.50–6.00% via bank wire. That is $119,000–$487,000 saved per $10M.
+At $10M of cross-border volume, DPX costs about 2.04% all-in (core 1.50%, FX 0.40%, ESG 0.125% at score 75, licence 0.01%) versus 2.50–6.00% via bank wire, which is roughly $46,500–$396,500 lower per $10M. No volume discount applies today.
 
 ## No vendor approval required
 
@@ -39,7 +39,7 @@ The Settlement Agent maps common TMS field names automatically. No custom integr
 1. Stability Oracle checks 11 signal layers — climate, commodities, macro, FX, basket, infrastructure, war & conflict, bond yields, geopolitical risk, capital flows, USD structural health
 2. The AI synthesis layer reasons about whether conditions are right: STABLE = execute, CAUTION = hold if large amount, UNSTABLE = hold
 3. Router executes on-chain: fees deducted, net transferred to recipient wallet, ESG fee to impact pools
-4. Settlement record emitted on-chain — permanently auditable on Base Blockscout, accepted by CSRD/SFDR auditors
+4. Settlement record emitted on-chain — permanently auditable on Base Blockscout; usable as input to your own CSRD/SFDR reporting
 
 ## Oracle conditions and settlement timing
 
@@ -70,9 +70,9 @@ Volume-based pricing is available for qualifying institutional monthly volumes o
 
 DPX generates on-chain ESG documentation with every settlement:
 - Score calculated from 8 institutional sources (World Bank, Climate Monitor, UN SDG, UN Human Rights, UN Gender Equity, IMF, OECD, SEC EDGAR)
-- On-chain settlement record — verifiable on Base Blockscout, accepted by CSRD/SFDR auditors
+- On-chain settlement record — verifiable on Base Blockscout; usable as input to your own CSRD/SFDR reporting
 - ESG fee (0–0.50%) redistributed 100% to verified impact pools: Ocean Conservation (30%), Renewable Energy (25%), Forest Preservation (20%), Climate Action (15%), Clean Water (10%)
-- Directly addresses CSRD Article 8 (Taxonomy Regulation) disclosure requirements for treasury operations
+- Can inform Taxonomy Regulation Article 8 disclosures that CSRD-reporting companies make (it does not itself satisfy them)
 
 ## Supported assets
 

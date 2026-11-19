@@ -86,10 +86,10 @@ paths:
     get:
       operationId: getDPXFeeSchedule
       summary: Get the complete fee schedule
-      description: Full fee table including volume discount tiers and scenario breakdowns.
+      description: Full fee table with scenario breakdowns. Volume discounts are planned, not enforced.
       responses:
         "200":
-          description: Complete fee schedule with tier discounts
+          description: Complete fee schedule
   /verify-fees:
     get:
       operationId: getDPXVerifyFees
@@ -128,13 +128,9 @@ Fee components:
 - ESG: calculated live from oracle score — 100% redistributed to verified on-chain impact pools
 - License: fixed — enforced in token contract
 
-Volume tiers apply a discount to the core fee only:
-- Standard (<$100K/month): 0%
-- Growth ($100K–$1M/month): 10% discount
-- Institutional ($1M–$10M/month): 20% discount
-- Sovereign ($10M+/month): 30% discount
+No volume discount is applied today. The settlement router charges the same rate regardless of volume, and the live fee schedule reports volume discounts as planned and not enforced. For institutional volume pricing, contact DPX.
 
-For fee context: bank wire corridors typically run 2.5–6%, SWIFT correspondent chains 3–8%. DPX is not the cheapest on raw rate — it is the only rail that combines programmable execution, live ESG scoring with on-chain redistribution, an 11-layer stability oracle, and regulatory alignment in a single non-custodial on-chain product. Always call getDPXQuote for the current DPX rate.
+For fee context: bank wire corridors typically run 2.5–6%, SWIFT correspondent chains 3–8%. DPX is not the cheapest on raw rate — it combines programmable execution, live ESG scoring with on-chain redistribution, an 11-layer stability oracle and compliance screening mapped to regulatory frameworks in a single non-custodial on-chain product. Always call getDPXQuote for the current DPX rate.
 ```
 
 ## Available actions

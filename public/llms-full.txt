@@ -17,7 +17,7 @@ DPX is a stablecoin settlement rail that moves value between institutions and AI
 - On-chain verifiability — every settlement independently auditable on Base Blockscout
 - Agent-native APIs designed from the ground up for autonomous discovery and execution
 
-DPX is the first stablecoin settlement rail with:
+DPX is a stablecoin settlement rail built with:
 - 30–90 day early warning signals on macro/climate shifts (not reactive monitoring)
 - ESG-weighted fees that redistribute 100% to verified on-chain impact programs
 - An 11-layer stability oracle with cross-body transmission modeling and USD structural health monitoring
@@ -182,7 +182,7 @@ Array of last 24 oracle results for trend analysis.
 
 ## Stability Oracle v9.0 Architecture
 
-The oracle is the world's first climate-aware stablecoin monitoring system. 32+ data sources across 3 continents. Runs hourly with continuous peg verification every 60 seconds.
+The oracle is a climate-aware stablecoin monitoring system. 32+ data sources across 3 continents. Runs hourly, with the on-chain peg and basket checked on each run.
 
 ### 11 Layers (indexed 0–10, fetched in parallel)
 
@@ -370,7 +370,7 @@ Every settlement produces a verifiable on-chain record. Settlement receipts are 
 
 **MCP — two surfaces**
 Remote connector (full catalog, no install): https://mcp.untitledfinancial.com/mcp — 113 tools. Works with Claude.ai, Claude mobile, Claude Code.
-Local package (Claude Desktop, Cursor): `npx @untitledfinancial/dpx-mcp` — 94 tools, parity work ongoing. Config: dpx-protocol/dpx-mcp/claude_desktop_config.json
+Local package (Claude Desktop, Cursor): `npx @untitledfinancial/dpx-mcp` — 89 tools, parity work ongoing. Config: dpx-protocol/dpx-mcp/claude_desktop_config.json
 
 **GPT Actions (ChatGPT Custom GPT)**
 Schema: dpx-protocol/dpx-gpt-actions/openapi.yaml

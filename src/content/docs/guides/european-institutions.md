@@ -14,7 +14,7 @@ This guide covers the fastest path to a working DPX integration for European ins
 | **ISO 20022 native** | pain.001 in, pacs.002 out — no format translation required |
 | **EURC settlement** | EUR-denominated on-chain settlement, no FX exposure for EUR flows |
 | **SFDR ESG data** | PAI indicators per transaction, Article 8/9 compatibility flags |
-| **MiCA compliance** | Settlement rail and asset (EURC) both MiCA-compliant |
+| **MiCA** | EURC is issued by an authorised EU e-money institution; the DPX rail itself holds no MiCA authorisation |
 | **AML6 compliance** | AML Oracle: sanctions screening, behavioural profiling, FATF R16 VoP |
 | **CSRD audit trail** | Immutable on-chain records, external auditor verifiable |
 | **Kyriba connector** | Native SPI for Kyriba-using treasury teams |
@@ -46,14 +46,14 @@ curl "https://stability.untitledfinancial.com/quote?amountUsd=250000&hasFx=true&
 
 ### Option A — Kyriba (recommended for treasury teams)
 
-If your institution uses Kyriba as its TMS, DPX integrates as a certified Kyriba Connect Marketplace connector. Your treasury team initiates payments from Kyriba's existing interface — no new systems required.
+If your institution uses Kyriba as its TMS, DPX implements the Kyriba Payment Initiation SPI. DPX has not obtained Kyriba Connect Marketplace certification. Your treasury team initiates payments from Kyriba's existing interface — no new systems required.
 
 1. Submit a Kyriba SPI test payment to confirm API compatibility:
 ```bash
 curl -X GET https://integration.untitledfinancial.com/bank-connectivity/payment-initiation/v1/banks
 ```
 2. Run sandbox payment flows — see [Kyriba Integration](/integrations/kyriba)
-3. Request Kyriba marketplace certification — contact DPX for the process
+3. Optional: marketplace certification is a separate Kyriba process; DPX has not completed it
 
 ### Option B — TIS (Treasury Intelligence Solutions)
 
@@ -191,7 +191,7 @@ For regulatory purposes, every DPX settlement produces three auditable records:
 
 | Framework | Coverage |
 |---|---|
-| **MiCA** (EU) | Settlement rail + EURC asset — both MiCA-compliant |
+| **MiCA** (EU) | EURC is a MiCA e-money token; the DPX rail itself holds no MiCA authorisation |
 | **SFDR** (EU) | PAI indicators per transaction, Article 8/9 flags |
 | **CSRD** (EU) | Double materiality data, ESRS-mapped fields |
 | **AML6** (EU) | Behavioural profiling, sanctions screening, 24h cache |
@@ -218,7 +218,7 @@ All endpoints are available in sandbox mode — no USDC/EURC required. Settlemen
 To receive an institution API key and begin integration testing:
 
 - Apply via the [beta access page](/beta)
-- Or request Kyriba marketplace certification directly through your Kyriba account manager
+- Marketplace certification is separate and optional; DPX has not obtained it
 
 ---
 

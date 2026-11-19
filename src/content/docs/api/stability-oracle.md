@@ -58,7 +58,7 @@ curl "https://stability.untitledfinancial.com/quote?amountUsd=1000000&hasFx=true
 | `amountUsd` | number | Yes | — | Transaction amount in USD |
 | `hasFx` | boolean | No | false | Cross-currency? Triggers FX fee |
 | `esgScore` | number | No | 50 | ESG score 0–100 |
-| `monthlyVolumeUsd` | number | No | 0 | For volume discount tier |
+| `monthlyVolumeUsd` | number | No | 0 | Accepted but currently ignored: no volume discount is applied |
 
 **Response — fees object:**
 

@@ -198,7 +198,7 @@ Each result carries `confidence` (HIGH/MEDIUM/LOW based on data source coverage)
 
 ### POST /esg/portfolio
 
-Score an entire counterparty portfolio (up to 200 entities). Returns portfolio composite, tier distribution, MiCA Article 72 status, SFDR PAI flags, worst offenders, and top performers.
+Score an entire counterparty portfolio (up to 200 entities). Returns portfolio composite, tier distribution, MiCA-related status, SFDR PAI flags, worst offenders, and top performers.
 
 ```bash
 curl -X POST https://esg.untitledfinancial.com/esg/portfolio \

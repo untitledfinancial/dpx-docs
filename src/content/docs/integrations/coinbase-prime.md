@@ -5,7 +5,7 @@ description: Use Coinbase Prime for institutional fiat-to-USDC conversion and cu
 
 Coinbase Prime is Coinbase's institutional prime brokerage — it handles fiat-to-crypto conversion, custody, and direct Base mainnet access for institutional clients. For corporate treasuries and financial institutions that need a regulated on-ramp to USDC before settling through DPX, Prime is the institutional-grade path.
 
-**Coinbase Prime + DPX:** Prime converts your fiat to USDC, DPX handles the cross-border settlement. Both are compliant, both are Base-native.
+**Coinbase Prime + DPX:** Prime converts your fiat to USDC, DPX handles the cross-border settlement. Coinbase Prime is a regulated custodian (see its published credentials below); DPX holds no licence or authorisation. Both are Base-native.
 
 ---
 
@@ -121,6 +121,8 @@ Coinbase Prime provides:
 - **NYDFS BitLicense** holder
 - **MiFID II** compliant for EU institutional clients
 - **Segregated client assets** — your USDC is not commingled with Coinbase's own funds
+
+_The credentials above are Coinbase's own claims as published by Coinbase; verify them with Coinbase before relying on them. DPX has not independently confirmed them._
 
 Combined with DPX's on-chain compliance stack (VoP, AML oracle, FATF R16), the full flow from fiat to settled cross-border payment is audit-ready at every layer.
 

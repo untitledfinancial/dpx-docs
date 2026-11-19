@@ -7,6 +7,10 @@ The Financial Action Task Force (FATF) sets the global standard for [anti-money 
 
 **This page explains DPX's position on the two FATF requirements institutional clients ask about first.**
 
+:::caution[What "compliant" and "SATISFIED" mean in responses]
+Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act is not yet in effect (no later than January 18, 2027). Your own compliance team remains responsible for the decision to settle.
+:::
+
 ## FATF Recommendation 15 — Virtual Assets
 
 FATF Recommendation 15 (updated October 2021) requires that Virtual Asset Service Providers (VASPs) be regulated, licensed, or registered in their jurisdiction, and subject to AML/CFT controls equivalent to those applied to traditional financial institutions.
@@ -88,7 +92,7 @@ FATF recommends the InterVASP Messaging Standard (IVMS 101) for structuring iden
 | Jurisdiction | Framework | DPX Alignment |
 |---|---|---|
 | United States | FinCEN Travel Rule (>$3,000 threshold) | ✅ Native — IVMS 101 generated, stored, and transmitted automatically. See [FinCEN Travel Rule](/protocol/fincen-travel-rule) |
-| European Union | MiCA Title IV + FATF Rec 16 (>EUR 1,000) | Protocol-level MiCA alignment; VASP clients use IVMS 101 |
+| European Union | Transfer of Funds Regulation 2023/1113 (no minimum for crypto-asset transfers; €1,000 for self-hosted wallet checks) | Mapped; VASP clients use IVMS 101 |
 | United Kingdom | FCA PS21/24 + JMLSG Guidance | Non-custodial; FCA-authorised client handles Travel Rule |
 | Singapore | MAS PSA Part 3 | Non-custodial; client PSP handles Travel Rule |
 | UAE / ADGM | VARA VASP Regulations | Compatible with VARA-licensed client VASPs |

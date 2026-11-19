@@ -218,7 +218,7 @@ DPX is pursuing listing on the SWIFT App Market — the marketplace where SWIFT 
 - Credibility signal for institutional procurement teams
 - Structured access to SWIFT's partner ecosystem
 
-For financial institutions already in the SWIFT ecosystem, DPX appears as a certified, vetted integration option alongside treasury management tools, FX tools, and compliance products.
+For financial institutions already in the SWIFT ecosystem, DPX is an ISO 20022-based integration option alongside treasury management tools, FX tools and compliance products. It is not SWIFT-certified or SWIFT-endorsed.
 
 ---
 

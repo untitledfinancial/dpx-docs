@@ -1,6 +1,6 @@
 ---
 title: Fee Structure
-description: DPX fee components, volume discount tiers, and competitive positioning against bank wire, SWIFT, and fintech rails.
+description: DPX fee components and competitive positioning against bank wire, SWIFT, and fintech rails.
 ---
 
 DPX uses a four-component fee structure. All fees are enforced on-chain via the `DPXSettlementRouter` contract on Base mainnet (chainId 8453). There is no off-chain billing, no hidden FX markup, and no fees deducted in transit.
@@ -22,16 +22,9 @@ The ESG fee is calculated live by the ESG Oracle as a sliding-scale surcharge: `
 
 The underlying ESG scoring methodology (how `avgScore` itself is computed — weighting model, source aggregation) remains proprietary intellectual property of Untitled_ LuxPerpetua Technologies, Inc. See [ESG for Institutions](/esg-institutional) for the full worked examples, or apply via the [beta access page](/beta) for institutional methodology documentation.
 
-## Volume Discount Tiers
+## Volume pricing
 
-Volume discounts apply to the **core fee only**. FX and ESG fees are not discounted.
-
-| Tier | Monthly Volume |
-|---|---|
-| Standard | < $100K |
-| Growth | $100K – $1M |
-| Institutional | $1M – $10M |
-| Sovereign | $10M+ |
+No volume discount is applied today. The settlement router charges the same rate regardless of volume, and the live fee schedule reports volume discounts as planned and not enforced. For institutional volume pricing, contact DPX.
 
 ## ESG Impact Redistribution
 
@@ -60,7 +53,7 @@ World Bank Remittance Prices Q1 2025: global average **6.49%** · banks specific
 | Wise Business *(published)* | 0.33–0.59% | Best-in-class FX rate — no ESG, no oracle, no compliance layer |
 | Ripple ODL *(estimated)* | 0.15–0.30% | Blockchain settlement rail — no ESG, no stability oracle, no regulatory positioning |
 
-DPX is not the cheapest on raw rate. It is the only settlement rail that combines programmable execution, live ESG scoring with on-chain impact redistribution, an 11-layer stability oracle with 30–90 day early warning signals, and structural alignment with MiCA, FCA PSR, and Basel III Group 1b — in a single non-custodial on-chain product.
+DPX is not the cheapest on raw rate. It combines programmable execution, live ESG scoring with on-chain impact redistribution and an 11-layer stability oracle with 30–90 day early warning signals in a single non-custodial on-chain product, with compliance screening mapped to MiCA and FCA PSR requirements (DPX holds no authorisation under either, and does not determine Basel group treatment).
 
 ## Get a live quote
 

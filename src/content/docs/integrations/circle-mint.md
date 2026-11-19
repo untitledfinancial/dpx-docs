@@ -130,7 +130,7 @@ No new interfaces for your treasury team. The stablecoin conversion and on-chain
 | Compliance | On-chain VoP, FATF R16, AML6 | Licensed PI (France/Luxembourg) |
 | ISO 20022 | Native pain.001/pacs.002 | Via Kyriba wrapper |
 | Pricing | Quoted on-chain before settlement | Opaque |
-| MiCA (EURC) | ✅ | Not specified |
+| MiCA (EURC) | Via the EURC issuer; DPX itself holds no MiCA authorisation | Not specified |
 
 ---
 
