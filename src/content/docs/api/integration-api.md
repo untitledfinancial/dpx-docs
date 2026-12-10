@@ -7,12 +7,16 @@ The DPX Integration API is the entry point for institutional treasury systems. I
 
 **Base URL:** `https://integration.untitledfinancial.com`
 
+:::caution[What "compliant" and "SATISFIED" mean in responses]
+Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act is not yet in effect (no later than January 18, 2027). Your own compliance team remains responsible for the decision to settle.
+:::
+
 **Authentication:** `Authorization: Bearer <institution-key>`
 
 Every payment automatically runs VoP (via the Compliance Oracle), fetches the live FX rate (via the Stability Oracle), settles on the DPX rail, and returns a full compliance attestation. No separate oracle integration required.
 
 :::note[Live — end-to-end verified 2026-05-14]
-Full stack tested on Base mainnet. VoP returned score 100 (EXACT_NORMALIZED). FATF R16, MiCA, and GENIUS Act compliance flags confirmed. ISO 20022 pacs.002 returned on every response.
+Full stack tested on Base mainnet. VoP returned score 100 (EXACT_NORMALIZED). FATF R16, MiCA and GENIUS Act screening flags returned (automated checks, not certifications). ISO 20022 pacs.002 returned on every response.
 :::
 
 ---

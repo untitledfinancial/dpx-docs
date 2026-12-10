@@ -170,8 +170,8 @@ DPX's regulatory position:
 | Does DPX hold client funds? | No — DPX never holds fiat or crypto |
 | Does DPX transmit money? | No — DPX returns execution parameters; the caller executes on-chain |
 | Does DPX need PSD2 authorization? | No — DPX is infrastructure, not a payment institution under PSD2 Article 4 |
-| What is DPX's regulatory classification? | MiCA CASP (crypto-asset service provider) — settlement infrastructure |
-| Is the settlement asset MiCA-compliant? | Yes — USDC and EURC are both MiCA-compliant |
+| What is DPX's regulatory classification? | None has been determined. DPX is not a licensed or authorised CASP, bank or payment institution; it is positioned as settlement infrastructure |
+| Is the settlement asset MiCA-compliant? | Circle issues USDC and EURC as e-money tokens through its EU e-money institution. DPX itself holds no MiCA authorisation |
 
 When configuring DPX in TIS, label the connection as **"Settlement Rail / Payment Service"** in any internal documentation or compliance register, not "bank." The H2H connection type is a TIS technical term; the regulatory relationship is vendor-to-infrastructure.
 
@@ -203,7 +203,7 @@ TIS already normalizes payment formats from your ERP. DPX replaces the bank leg 
 Every DPX settlement includes:
 
 - **FATF R16 VoP** — Verification of Payee on-chain for every payment
-- **MiCA** — Settlement rail and EURC asset both MiCA-compliant
+- **MiCA** — EURC is a MiCA e-money token; the DPX rail itself holds no MiCA authorisation
 - **SFDR PAI** — ESG data block per transaction for fund-level disclosure
 - **Travel Rule** — IVMS 101 records auto-generated for payments ≥ €3,000
 - **AML6** — Behavioural profiling + sanctions screening, no human queue

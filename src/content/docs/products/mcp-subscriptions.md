@@ -138,7 +138,7 @@ Point any MCP-compatible host directly at the remote server — no `npx`, no loc
 
 ```
 "Screen this vendor before I issue the Agent Card — Acme GmbH, Germany, $250K, LEI 7LTW..."
-"Run ESG batch on our 40 active suppliers and flag any MiCA Article 72 issues"
+"Run ESG batch on our 40 active suppliers and flag any MiCA-related issues"
 "Analyse our Ramp wire volume and show me what we'd save routing through DPX"
 ```
 

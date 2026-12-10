@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "DPX Stability Oracle API",
-    "description": "Agent-native API for DPX programmable stablecoin settlement rails. Provides real-time stability scores, ESG-weighted fee quotes, and on-chain settlement verification. No authentication required. All responses are machine-parseable JSON.\n\n**Fee structure (Option F):**\n- Core: 0.85% (every settlement)\n- FX: 0.40% (cross-currency only)\n- ESG: 0.00–0.50% live from oracle — formula: (100 - avgScore) / 200\n- License: 0.01% (fixed)\n- Typical all-in (score 75, cross-border): **1.385%**\n\n**Agent integration order:** /manifest → /fee-schedule → /quote → /verify-fees → settle on-chain",
+    "description": "Agent-native API for DPX programmable stablecoin settlement rails. Provides real-time stability scores, ESG-weighted fee quotes, and on-chain settlement verification. Discovery, quote and screening endpoints need no authentication; some oracle and intelligence endpoints are paid per call with x402. All responses are machine-parseable JSON.\n\n**Fee structure (read live from /fee-schedule):**\n- Core: 1.50% (every settlement)\n- FX: 0.40% (cross-currency only)\n- ESG: 0.00–0.50% live from oracle — formula: (100 - avgScore) / 200\n- License: 0.01% (fixed)\n- Typical all-in (score 75, cross-border): **2.035%**\n\n**Agent integration order:** /manifest → /fee-schedule → /quote → /verify-fees → settle on-chain",
     "version": "2.1.0",
     "contact": {
       "name": "DPX — Victoria Lee Case, Untitled_ LuxPerpetua Technologies, Inc.",
@@ -63,7 +63,7 @@
       "get": {
         "tags": ["Pricing"],
         "summary": "Full fee schedule",
-        "description": "Complete fee structure as structured data. Agents should cache this and use it for local fee pre-computation before calling /quote. Includes volume discount tiers, ESG fee table, and competitive benchmarks.",
+        "description": "Complete fee structure as structured data. Agents should cache this and use it for local fee pre-computation before calling /quote. Includes the ESG fee table and scenarios. Volume discounts are planned, not enforced.",
         "operationId": "getFeeSchedule",
         "responses": {
           "200": {
@@ -408,7 +408,7 @@
         "type": "object",
         "properties": {
           "bps": { "type": "number", "example": 138.5 },
-          "pct": { "type": "number", "example": 1.385 },
+          "pct": { "type": "number", "example": 2.035 },
           "usd": { "type": "number", "example": 13850 }
         }
       },

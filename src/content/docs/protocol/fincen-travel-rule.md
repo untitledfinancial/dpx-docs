@@ -1,17 +1,17 @@
 ---
 title: FinCEN Travel Rule (US)
-description: How DPX implements the Bank Secrecy Act Travel Rule (31 CFR §103.33) for US-regulated stablecoin settlements — IVMS 101, $3,000 threshold, 5-year retention, and examiner access.
+description: How DPX implements the Bank Secrecy Act Travel Rule (31 CFR §1010.410(f), formerly §103.33) for US-regulated stablecoin settlements — IVMS 101, $3,000 threshold, 5-year retention, and examiner access.
 ---
 
 The Bank Secrecy Act (BSA) Travel Rule requires financial institutions — including Virtual Asset Service Providers (VASPs) acting as money services businesses — to collect, retain, and transmit specific identity information on fund transmittals of **$3,000 or more**.
 
-DPX implements this natively. Every payment processed through the Integration API automatically generates a compliant Travel Rule record at settlement time, stored in a 5-year retention ledger and available to regulators on demand.
+DPX implements this natively. Every payment processed through the Integration API automatically generates a Travel Rule record (IVMS 101 format) at settlement time, stored in a 5-year retention ledger and available to regulators on demand.
 
 ## Regulatory basis
 
 | Regulation | Requirement |
 |---|---|
-| 31 CFR §103.33(g) | Collect and transmit originator + beneficiary information on transmittals ≥ $3,000 |
+| 31 CFR §1010.410(f) (formerly §103.33(g)) | Collect and transmit originator + beneficiary information on transmittals ≥ $3,000 |
 | 31 CFR §103.38 | Retain records for 5 years |
 | FinCEN Guidance FIN-2019-G001 | Applies BSA Travel Rule to convertible virtual currencies and stablecoins |
 | FATF Recommendation 16 | International equivalent — DPX also satisfies this via VoP (see [FATF & Travel Rule](/protocol/fatf-compliance)) |
@@ -214,7 +214,7 @@ See [FATF & Travel Rule](/protocol/fatf-compliance) for the international compli
 | Jurisdiction | Threshold | DPX Coverage |
 |---|---|---|
 | United States | $3,000 USD | ✅ Native — this page |
-| European Union (MiCA / FATF) | €1,000 | ✅ Via FATF R16 VoP |
+| European Union (Transfer of Funds Regulation 2023/1113) | No minimum for crypto-asset transfers (€1,000 applies to self-hosted wallet ownership checks) | Automated FATF R16 VoP check; not a regulatory determination |
 | United Kingdom | £1,000 | ✅ Via FATF R16 VoP |
 | Singapore | SGD 1,500 | ✅ Via FATF R16 VoP |
 

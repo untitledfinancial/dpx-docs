@@ -1,6 +1,6 @@
 ---
 title: Regulatory Positioning
-description: DPX protocol compliance across EU MiCA, SFDR, CSRD, UK FCA/PRA, and US OCC frameworks — and what each means for institutional holders and counterparties.
+description: How DPX maps to EU MiCA, SFDR, CSRD, UK FCA/PRA and US OCC frameworks, and what DPX does and does not hold (no licence, authorisation or certification) — for institutional holders and counterparties.
 ---
 
 DPX was designed to meet institutional regulatory requirements across all three major markets. This page summarises the relevant frameworks and DPX's position under each.
@@ -13,7 +13,7 @@ DPX was designed to meet institutional regulatory requirements across all three 
 
 [MiCA](https://alternativeassetliteracy.com/glossary.html#mica-markets-in-crypto-assets) Title III entered full application in June 2024. It establishes the authorisation and operating requirements for stablecoin issuers in the EU.
 
-DPX's protocol architecture is **designed with MiCA Article 36 compliance as a foundational requirement**. The key Article 36 obligations — and DPX's current position on each — are:
+DPX's protocol architecture is **designed with MiCA's reserve-of-assets requirements for asset-referenced tokens (Article 36) in mind**. The key obligations — and DPX's current position on each — are:
 
 | Requirement | DPX Status |
 |---|---|
@@ -22,7 +22,7 @@ DPX's protocol architecture is **designed with MiCA Article 36 compliance as a f
 | Prohibition on lending reserve assets | Enforced at protocol level — reserve assets are not lent |
 | Redemption at par on demand | Designed into the settlement router |
 
-DPX is currently in **beta** and does not yet hold a MiCA authorisation. Institutional partners in the EU should treat DPX as a pre-authorisation protocol built to the MiCA standard — not as a currently authorised e-money token issuer. Full MiCA compliance is a defined milestone on the DPX roadmap.
+DPX is currently in **beta** and does not yet hold a MiCA authorisation. Institutional partners in the EU should treat DPX as a pre-authorisation protocol built to the MiCA standard — not as a currently authorised e-money token issuer. MiCA authorisation is a roadmap milestone, not a current status. Compliance screening results from the DPX oracles are automated checks mapped to a framework; they are not a certification, a licence or a legal opinion.
 
 For EU institutions beginning regulatory due diligence, apply via the [beta access page](/beta) to request the current compliance roadmap documentation.
 
@@ -66,7 +66,7 @@ DPX provides a programmable settlement layer with full on-chain audit trail, des
 
 DPX's architecture is compatible with the FCA's approach to digital asset settlement under the **Financial Services and Markets Act 2023** and FCA Innovation Pathways.
 
-For UK-regulated entities, the FCA Innovation Pathways provides a structured regulatory entry route. FCA-authorised payment institutions and e-money institutions can engage with DPX settlement infrastructure within the existing regulatory perimeter.
+For UK-regulated entities, the FCA Innovation Pathways provides a structured regulatory entry route. FCA-authorised payment institutions and e-money institutions should take their own advice on whether and how they can use DPX settlement infrastructure within the existing regulatory perimeter. DPX is not FCA authorised.
 
 **FCA PSR 2023** — The Payment Systems Regulator's 2023 review sets specific cross-border payment cost reduction targets aligned with UK G20 commitments. UK payment institutions are subject to FCA monitoring on cross-border pricing. DPX settlement directly addresses the PSR cost trajectory.
 
@@ -107,26 +107,24 @@ DPX's ESG Oracle outputs all four TCFD pillars — **Governance, Strategy, Risk 
 
 ### PRA and Basel III Capital Treatment
 
-Under the **PRA's implementation of the Basel III final standard** (CP16/22 and subsequent policy statements), cryptoassets are classified into two groups for capital purposes:
+Under the **Basel Committee's prudential standard for cryptoasset exposures**, banks classify each cryptoasset exposure into groups for capital purposes. How and when the standard applies depends on the bank's own supervisor (confirm the current UK and US position with your regulator):
 
 | Group | Treatment | Criteria |
 |---|---|---|
-| **Group 1b** | Maximum 2% add-on to RWA | Backed stablecoin meeting stabilisation criteria |
+| **Group 1b** | Existing capital rules, plus an add-on for infrastructure risk | Stablecoin that meets the classification conditions, including a redemption-risk assessment and a regulated, supervised issuer |
 | **Group 2b** | 1,250% risk weight | All other cryptoassets |
 
-DPX qualifies for **Group 1b** treatment, meaning institutional holders are **not** subject to the 1,250% risk weight applied to most cryptoassets. For PRA-regulated banks, this difference in capital treatment is material at scale.
-
-Your risk team can reference PRA CP16/22 and PRA PS17/22 for the full capital treatment framework.
+Group classification is decided by each bank and its supervisor. **DPX does not determine, and does not claim, Group 1b treatment for DPX, USDC, EURC or any other asset.** Your risk team should assess each settlement asset against the Basel classification conditions and your supervisor's rules.
 
 ---
 
 ## United States
 
-### OCC Interpretive Letter #1179
+### OCC Interpretive Letters
 
-The OCC issued Interpretive Letter #1179 in January 2021, confirming that **US national banks and federal savings associations may hold reserve assets for stablecoin issuers** and use stablecoins to facilitate payment transactions.
+The OCC issued Interpretive Letter #1174 in January 2021, addressing national banks' authority to hold reserve assets for stablecoin issuers and to use stablecoins and independent node verification networks for payment activities, and later letters on bank crypto-asset activities. These letters concern the banks' own authority.
 
-US national banks are already legally authorised to engage with DPX. No additional regulatory clearance is required at the federal level for OCC-regulated institutions. DPX's protocol architecture is built toward MiCA Article 36 alignment — providing a clear EU-equivalent compliance pathway for internationally-active US institutions as the protocol reaches full deployment.
+Whether a particular bank may use DPX depends on that bank's own legal, compliance and risk assessment. DPX provides no legal opinion and has no regulatory clearance of its own. DPX's architecture is designed toward MiCA Article 36 alignment as an EU-equivalent pathway; that is a design aim, not a status.
 
 ---
 
@@ -148,7 +146,7 @@ This does not change USDC's token contract, redemption mechanics, or the Circle 
 
 ### Basel III — US Implementation
 
-US implementation of Basel III final standard (effective January 2025 for large US banks under Federal Reserve / OCC rules) aligns with the international Group 1b / Group 2b classification framework. DPX's Group 1b qualification applies to US institutional holders under the same capital treatment logic as the EU and UK.
+US implementation of the Basel Committee's cryptoasset standard is decided by the US banking agencies, and the implementation status should be confirmed with them. DPX makes no claim about the Basel group classification of any asset.
 
 ---
 
@@ -178,8 +176,8 @@ The system maintains a live compliance knowledge base tracking open and resolved
 
 | Area | Status | Notes |
 |---|---|---|
-| FATF Travel Rule (Rec. 16) | ✅ Live | VoP satisfied via DPX Compliance Oracle — automatic on every payment, on-chain attestation |
-| MiCA Title III (Art. 19 Whitepaper) | In progress | Formal regulatory review underway |
+| FATF Travel Rule (Rec. 16) | Automated check live | Verification of Payee runs on every payment through the DPX Compliance Oracle with an on-chain attestation; this is a check, not a regulatory determination |
+| MiCA Title III authorisation and white paper | Roadmap | No authorisation held |
 | BofE stablecoin rules (UK) | Monitoring | Ownership caps and reserve requirements under active revision — May 2026 |
 | OFAC SDN screening | Documented | Institutional integrators required to screen; architecture supports allowlist |
 | SFDR PAI reporting format | Roadmap | Data exists; SFDR-formatted output in development |

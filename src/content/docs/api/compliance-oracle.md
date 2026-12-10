@@ -7,6 +7,10 @@ Multi-layer compliance oracle running before every payment: sanctions screening,
 
 **Base URL:** `https://compliance.untitledfinancial.com`
 
+:::caution[What "compliant" and "SATISFIED" mean in responses]
+Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act is not yet in effect (no later than January 18, 2027). Your own compliance team remains responsible for the decision to settle.
+:::
+
 :::note
 Institutions using the [Integration API](/api/integration-api) do not need to call these endpoints directly — AML screening, VoP, and ESG scoring all run automatically on every `POST /payments/initiate`. This reference is for direct integrations.
 :::
@@ -228,9 +232,9 @@ Machine-readable schema.
 |---|---|
 | FATF R16 (June 2025) | ✅ Satisfied when LEI match or score ≥ 75 |
 | SEPA VoP (Oct 2025) | ✅ Name matching + LEI verification |
-| EU MiCA Article 68 | ✅ Travel Rule identity verification |
-| US GENIUS Act | ✅ Stablecoin transfer identity requirements |
-| MiFID II | ✅ Counterparty identity audit trail |
+| EU Transfer of Funds Regulation (Travel Rule) | Automated identity-data check |
+| US GENIUS Act (not yet in effect) | Automated checks mapped to its AML and identity requirements |
+| MiFID II | Counterparty identity audit trail (record only) |
 
 ---
 
@@ -520,10 +524,10 @@ Returns 16 events with: framework, event name, effective date, jurisdictions, su
 
 | Framework | Coverage |
 |---|---|
-| MiCA | Article 45 whitepaper, Article 72 ESG, Article 109 authorisation |
+| MiCA | White paper, authorisation and CASP obligations |
 | SFDR | Article 8/9 fund classification, PAI indicators |
 | CSRD | Audit trail, double materiality, value chain |
-| GENIUS Act | Stablecoin reserve, monthly attestation, VASP registration |
+| GENIUS Act | Issuer licensing, reserve and monthly attestation requirements (effective no later than 2027-01-18) |
 
 ---
 
@@ -558,8 +562,8 @@ No signal proves misuse on its own, and none blocks a payment. By default they a
 
 **Legal basis:**
 - **FATF R.16** — owner entity registration satisfies originator identification requirement
-- **MiCA Art. 45 / 72** — LEI explicitly accepted as entity identification
-- **GENIUS Act** — business entity attestation + payment stablecoin framework compliance satisfied at REGISTERED+
+- **MiCA** — the LEI is a standard entity identifier in EU regulatory registers
+- **GENIUS Act** — REGISTERED+ tiers collect a business-entity attestation; this supports, but is not itself, GENIUS Act compliance
 
 ### POST /agent/register
 

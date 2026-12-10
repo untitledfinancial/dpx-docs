@@ -226,7 +226,7 @@ Set via `wrangler secret put <NAME>` in the Integration API worker:
 Every DPX settlement returns:
 
 - **FATF R16 VoP** — on-chain Verification of Payee
-- **MiCA** — settlement rail and EURC both MiCA-compliant
+- **MiCA** — EURC is a MiCA e-money token; the DPX rail itself holds no MiCA authorisation
 - **SFDR PAI** — ESG block per transaction for SFDR fund-level reporting
 - **AML6** — behavioural profiling + sanctions screening
 - **Travel Rule** — IVMS 101 records for payments ≥ €1,000 (FATF R.16 EU threshold)

@@ -9,13 +9,22 @@
     "dba": "DPX Protocol / Untitled Financial",
     "website": "https://untitledfinancial.com",
     "docs": "https://docs.untitledfinancial.com",
-    "whitePaper": "https://www.notion.so/White-Paper-270f0f41c819803ebab4e5d281c74831",
+    "whitePaper": "https://untitledfinancial.com/white-paper",
     "github": "https://github.com/untitledfinancial",
     "npm": "https://www.npmjs.com/package/@untitledfinancial/dpx-mcp"
   },
 
   "product": {
-    "oneLiner": "Compliance-grade stablecoin settlement rail replacing SWIFT for institutional cross-border payments — the only rail with a native MCP server, live ESG oracle, and GENIUS Act / MiCA / Basel III compliance.",
+    "oneLiner": "Stablecoin settlement rail for institutional cross-border payments, built around sustainability: a native MCP server, a live ESG oracle, and compliance screening mapped to GENIUS Act, MiCA, FATF R16 and Basel III criteria. A mapping, not a certification, licence or authorisation.",
+    "thesis": "AI is a mirror of us. Our core thesis is to reflect wisdom and humanity throughout all of our models.",
+    "thesisInPractice": [
+      "People set the limits; agents act inside them. The agent-to-agent payment agents we are building work under a mandate the client signs once. People decide the mandate, its limits and any exception.",
+      "Sustainability informs, never overrides. It shapes every decision, but never blocks a payment to a recipient the client named.",
+      "Measured, not claimed. No climate claim without a measured source, and compliance results say what they are: automated checks, not certifications.",
+      "Every decision can be explained. The Stability Oracle returns plain-language reasoning with each assessment, and each payment-agent action leaves a decision record a person can review.",
+      "Honest about our own footprint. We publish what we have audited and fixed in our own AI tooling, and what we have not.",
+      "The payment agents and their climate Charter are in development (draft v0), not yet deployed."
+    ],
     "category": ["fintech", "defi", "stablecoin", "settlement", "payments", "compliance", "ai-native", "mcp"],
     "chain": "Base mainnet (Ethereum L2, Coinbase, chainId 8453)",
     "contractsDeployed": 7,
@@ -35,7 +44,7 @@
       "https://esg.untitledfinancial.com — ESG Oracle",
       "https://compliance.untitledfinancial.com — Compliance Oracle",
       "https://agent.untitledfinancial.com — Settlement Agent (sandbox mode free and fully functional; live execution needs funded USDC)",
-      "https://integration.untitledfinancial.com — Integration API (Kyriba SPI, Ramp, Mercury, SWIFT gpi, ISO 20022)",
+      "https://integration.untitledfinancial.com — Integration API (Kyriba SPI, Ramp, SWIFT gpi, ISO 20022)",
       "https://intelligence.untitledfinancial.com — Intelligence API (29 pay-per-call endpoints)",
       "https://mcp.untitledfinancial.com — MCP server (113 tools)",
       "https://forecast.untitledfinancial.com — Commodity Forecast (11 symbols, climate-driven)",
@@ -52,17 +61,17 @@
         "mcp.so"
       ],
       "investmentTool": "get_investment_context()",
-      "intelligenceTool": "get_intelligence() — pay-per-call macro/climate/FX/sovereign-debt/supply-chain intelligence via x402 on Base mainnet, 29 endpoints"
+      "intelligenceTool": "get_intelligence() — pay-per-call macro/climate/FX/sovereign-debt/supply-chain intelligence via x402 on Base mainnet, 46 paid endpoints"
     },
     "keyDifferentiators": [
-      "Only settlement rail with native MCP server — AI agents can discover, price, execute with no human",
+      "Native MCP server — AI agents can discover, price and execute with no human step",
       "Full sandbox evaluation is free — quote, preflight compliance/oracle check, and simulated settlement all return real data with no funded wallet required; only live on-chain execution costs anything",
       "Three-tier KYA (Know Your Agent) identity system — ANONYMOUS/REGISTERED/VERIFIED, GLEIF LEI verification, AP2-formatted spend mandates for Google Agent Payments Protocol interoperability, no documents required",
       "ESG oracle scores every counterparty at settlement using 8 institutional sources — required for EU SFDR/CSRD",
-      "GENIUS Act + MiCA + Basel III compliance — documented and verifiable, not claimed",
+      "Compliance screening mapped to GENIUS Act, MiCA, FATF R16 and Basel III criteria. A mapping only: DPX holds no MiCA authorisation, no licence and no regulatory certification",
       "JPMorgan Global Payments API — sandbox-validated (ACCEPTED, March 2026)",
-      "Kyriba Payment Initiation SPI built — ISO 20022 pain.001/pacs.002, Kyriba Connect Marketplace certification in progress",
-      "Mercury banking integration (5 tools) and SWIFT gpi tracking for institutional treasury workflows",
+      "Kyriba Payment Initiation SPI built — ISO 20022 pain.001/pacs.002, Kyriba Connect Marketplace certification not yet obtained",
+      "SWIFT gpi tracking for institutional treasury workflows",
       "Multi-rail health monitoring across PIX (Brazil), SEPA (Europe), FedACH (US), CHAPS (UK), UPI (India), PromptPay (Thailand)",
       "Permanent 0.01% license fee in token contract — survives any acquisition",
       "Stability Oracle v9 — 11-layer self-adjusting AI oracle. Adaptive tier weights recalibrated weekly via prediction ledger + Platt scaling. Vectorize scenario memory. Autonomous policy execution: basket rebalance + fee adjust, up to $10M notional, 23-hr cooling, circuit breakers. AI synthesis layer on top of 11 data layers. 25+ institutional sources, 30–90 day early warning. ESG Oracle separate: 8 institutional sources, hourly, on-chain push."
@@ -70,17 +79,10 @@
   },
 
   "traction": {
-    "note": "Infrastructure is live and verifiable. Query endpoints directly to confirm current status. Figures below are request-volume/reliability metrics, not revenue — DPX is pre-revenue as of this writing.",
-    "requestVolume30d": {
-      "window": "Jul 6 – Aug 4, 2026",
-      "totalRequests": 135494,
-      "dailyAverage": 4516,
-      "errorRate": "0.046%",
-      "momGrowth": "+11.4% vs. prior 30-day window",
-      "topServices": ["MCP Server (26.6%)", "ESG Oracle (13.1%)", "Stability Oracle (11.8%)", "Protocol API (11.7%)", "Intelligence API (10.6%)"]
-    },
+    "note": "Infrastructure is live and verifiable. Query endpoints directly to confirm current status. DPX is pre-revenue as of this writing.",
+    "requestVolumeNote": "Raw request counts are intentionally not published: most MCP traffic is automated polling and registry crawlers, not customer use.",
     "verifiableEndpoints": [
-      "curl https://stability.untitledfinancial.com/reliability",
+      "curl https://agent.untitledfinancial.com/try",
       "curl 'https://stability.untitledfinancial.com/quote?amountUsd=1000000&hasFx=true&esgScore=75'",
       "https://base.blockscout.com/address/0xe333551E18ef0471A71d7e8e761212766aa5AD4f"
     ],
@@ -96,7 +98,7 @@
     "tam": "$15.6T stablecoin transaction volume (2024, a16z State of Crypto)",
     "b2bShare": "60% of stablecoin volume is B2B payments (Stripe / PYMNTS 2025)",
     "regulatoryTailwinds": [
-      "GENIUS Act — signed July 18 2025 — payment stablecoins classified as legal tender (US)",
+      "GENIUS Act — signed July 18 2025 — federal framework for payment stablecoins (takes effect no later than January 18, 2027)",
       "MiCA — fully in force EU-wide",
       "Federal Reserve acknowledged stablecoins as ACH/SWIFT complement (March 2026)",
       "85 of 117 FATF jurisdictions enacted Travel Rule for stablecoins"
@@ -106,9 +108,9 @@
   },
 
   "pricing": {
-    "typicalAllIn": "1.385%",
+    "typicalAllIn": "2.035% (cross-border, ESG score 75)",
     "breakdown": {
-      "core": "0.85%",
+      "core": "1.50%",
       "fx": "0.40% (cross-currency only)",
       "esg": "0–0.50% (live from oracle)",
       "license": "0.01% (permanent, in token contract)"
@@ -125,35 +127,32 @@
   },
 
   "compliance": {
-    "GENIUS_Act_US":  "compliant",
-    "MiCA_EU":        "compliant",
-    "EU_SFDR":        "compliant — transaction-level counterparty risk for PAI reporting",
-    "EU_CSRD":        "compliant — financed emissions data at settlement level",
-    "Basel_III":      "Group 1b classification pathway documented",
-    "FCA_PSR_UK":     "aligned",
+    "GENIUS_Act_US":  "mapped — not yet in force (effective no later than 2027-01-18); no certification",
+    "MiCA_EU":        "mapped — DPX holds no MiCA authorisation; settles in USDC and EURC (EURC issued by an authorised EU e-money institution)",
+    "EU_SFDR":        "supports PAI reporting data at transaction level; not a disclosure, label or assurance",
+    "EU_CSRD":        "financed-emissions data available at settlement level; not an assurance",
+    "Basel_III":      "treatment is decided by each bank and its supervisor; DPX does not determine it",
+    "FCA_PSR_UK":     "mapped; DPX is not FCA authorised",
     "FATF_TravelRule": "in progress",
     "note": "SFDR/CSRD transaction-level data is legally required by EU institutional clients before signing. No other settlement rail currently provides this — it is DPX's primary EU enterprise moat."
   },
 
   "financials": {
     "feeStructure": {
-      "typicalAllIn": "1.385% (cross-border, ESG score 75)",
+      "typicalAllIn": "2.035% (cross-border, ESG score 75)",
       "breakdown": {
-        "core":    "0.85% — every settlement",
+        "core":    "1.50% — every settlement (read from the router contract)",
         "fx":      "0.40% — cross-currency only",
         "esg":     "0–0.50% live from oracle — formula: (100 - score) / 200",
         "license": "0.01% — fixed, in token contract, survives any acquisition"
       },
       "scenarios": {
-        "bestCase":  "0.86% (ESG score 100, same-currency)",
-        "typical":   "1.385% (ESG score 75, cross-border)",
-        "worstCase": "1.76% (ESG score 0, cross-border)"
+        "bestCase":  "1.51% (ESG score 100, same-currency)",
+        "typical":   "2.035% (ESG score 75, cross-border)",
+        "worstCase": "2.41% (ESG score 0, cross-border)"
       },
       "volumeTiers": {
-        "Standard":      "< $100K/month — no discount",
-        "Growth":        "$100K–$1M/month — 10% off core",
-        "Institutional": "$1M–$10M/month — 20% off core",
-        "Sovereign":     "$10M+/month — 30% off core"
+        "note": "Planned. The settlement router charges the same rate regardless of volume today; no automatic discount is quoted or applied."
       },
       "esgNote": "100% of ESG fee redistributed on-chain — enforced by ESGRedistribution contract, not discretionary"
     },
@@ -197,7 +196,7 @@
       "Certified — Kering / Cradle to Cradle Sustainability and Circular Design",
       "NSF SBIR grant invitation 2024"
     ],
-    "builtSolo": "7 smart contracts, 3 oracles (Stability, ESG, Compliance), Settlement Agent, 81-tool MCP server, Intelligence API (29 endpoints), Mercury/SWIFT/multi-rail integrations, KYA/AP2 agent-identity system — via Claude Code",
+    "builtSolo": "10 smart contracts, 3 oracles (Stability, ESG, Compliance), Settlement Agent, 113-tool MCP server, Intelligence API (46 paid endpoints), SWIFT gpi and multi-rail monitoring, KYA/AP2 agent-identity system — via Claude Code",
     "bibliography": "https://www.ncbi.nlm.nih.gov/myncbi/1Ferik7yRl8Y6d/bibliography/public/"
   },
 

@@ -55,13 +55,13 @@ curl -X POST https://compliance.untitledfinancial.com/esg/batch \
   -H "Content-Type: application/json" \
   -d '{ "entities": [{"lei": "..."}, {"name": "Exxon Mobil"}] }'
 
-# Portfolio — up to 200 entities, MiCA Article 72 flags, worst offenders
+# Portfolio — up to 200 entities, MiCA-related flags, worst offenders
 curl -X POST https://compliance.untitledfinancial.com/esg/portfolio \
   -H "Content-Type: application/json" \
   -d '{ "entities": [...] }'
 ```
 
-**Use cases:** counterparty due diligence, SFDR Article 8/9 fund screening, CSRD supply chain audit, MiCA Article 72 pre-clearance, quarterly portfolio ESG review.
+**Use cases:** counterparty due diligence, SFDR Article 8/9 fund screening, CSRD supply chain audit, MiCA-related screening, quarterly portfolio ESG review.
 
 ---
 

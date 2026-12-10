@@ -89,10 +89,10 @@ POST https://compliance.untitledfinancial.com/compliance/screen
     },
     "micaArt72": {
       "compatible": true,
-      "note": "ESG data available via /esg/score — Article 72 PAI indicators on request"
+      "note": "ESG data available via /esg/score — PAI indicators on request"
     },
     "geniusAct": {
-      "note": "USDC and EURC are permitted payment stablecoins under the GENIUS Act"
+      "note": "The GENIUS Act takes effect no later than 2027-01-18; permitted-issuer status for USDC and EURC is not yet established"
     }
   },
   "_action": "Proceed — no human review required.",

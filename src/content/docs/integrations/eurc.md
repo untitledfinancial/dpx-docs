@@ -103,7 +103,7 @@ EURC is issued under MiCA Title III (e-money tokens). For European institutions 
 - **Transparency**: Regular reserve attestations published
 - **Prudential requirements**: Own funds requirements met by issuer
 
-DPX settlement using EURC includes `"micaCompliant": true` in the compliance attestation block, referencing both the settlement rail's MiCA compliance and the asset's issuer authorisation.
+These points describe the EURC issuer, not DPX. The DPX settlement rail holds no MiCA authorisation and is not a crypto-asset service provider. Any framework result in a DPX compliance attestation is an automated check mapped to that framework, not a certification.
 
 ---
 

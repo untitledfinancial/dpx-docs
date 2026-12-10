@@ -3,7 +3,7 @@ title: Intelligence API
 description: Per-call macro, climate, geopolitical, ESG, systemic risk, and predictive intelligence — x402 micropayments and API key access on intelligence.untitledfinancial.com.
 ---
 
-Standalone per-call data product. 26 intelligence endpoints covering climate, planetary health, credit stress, supply chain, energy transition, entity ESG, financial shock cascades, structural geopolitical instability, commodity markets, sovereign debt, physical water risk, financial network topology, G10/EM currency stress, TNFD-aligned nature risk, butterfly effect cascade, tectonic structural stress, aftershock secondary waves, contagion network simulation, resonance phase alignment detection, gender-economic risk and opportunity signals, shipping and logistics stress, FX settlement corridor intelligence, regime transition probabilities, AI-sector volatility and positioning, debt-service and funding structure of AI-infrastructure filers, supplier customer concentration, counterparty what-if stress, prediction ledger, and causal signal graph.
+Standalone per-call data product. 26 intelligence endpoints covering climate, planetary health, credit stress, supply chain, energy transition, entity ESG, financial shock cascades, structural geopolitical instability, commodity markets, sovereign debt, physical water risk, financial network topology, G10/EM currency stress, TNFD-aligned nature risk, butterfly effect cascade, tectonic structural stress, aftershock secondary waves, contagion network simulation, resonance phase alignment detection, gender-economic risk and opportunity signals, shipping and logistics stress, FX settlement corridor intelligence, regime transition probabilities, AI-sector volatility and positioning, debt-service and funding structure of AI-infrastructure filers, supplier customer concentration, counterparty what-if stress, loop sustainability, tiered AI electricity demand, prediction ledger, and causal signal graph.
 
 **Base URL:** `https://intelligence.untitledfinancial.com`
 
@@ -1530,12 +1530,14 @@ Daily nowcast of the volatility and positioning state behind the concentration o
 
 The percentile is a mid-rank percentile over the trailing 252 sessions. `regimePeakLast5Sessions` and the `EASED_FROM_STRESS_WITHIN_5_SESSIONS` flag exist so that a one-day fall in volatility is not read as an all-clear.
 
+**Extended volatility context** (`volatility.extended`): the Cboe SKEW index, VVIX, and the VIX9D, VIX, VIX3M and VIX6M curve with its shape (`INVERTED_FRONT`, `FLAT` or `CONTANGO`), each with its date. They are reported for context and do not enter the regime rules. If the Cboe files cannot be read, `extended.available` is false and the flag `EXTENDED_VOL_UNAVAILABLE` is set.
+
 **Positioning flags** describe where a position sits in its own 3-year history (`..._TOP_DECILE_OF_3Y`, `..._BOTTOM_DECILE_OF_3Y`). They do not assert whether the group is net long or net short; read `netPctOI` for the sign. CFTC positions are weekly (Tuesday data, published the following Friday). `ageDays` is measured from publication, and `freshness` falls to zero at 14 days.
 
 **Limits**
 
 - The regime thresholds were set before any calibration and are not fitted to outcomes.
-- Skew, VVIX and the VIX futures term structure are reported as unavailable; no free source has been confirmed, and they are never estimated.
+- Skew, VVIX and the VIX9D/3M/6M curve (`volatility.extended`) come from Cboe published index history and are context only; the regime rules do not use them. The VIX futures curve and single-name option skew are not included.
 - The reading describes market state. It does not forecast a price or a drawdown.
 - Index-level volatility is not specific to any one company.
 
@@ -1641,6 +1643,42 @@ The share is the caller's assumption. Filings rarely name the counterparty behin
 - the debt-service class under stress uses the same rule as `minsky-regime`
 
 The response gives a `base` case, one entry per loss scenario (`debtServiceCoverage`, `debtServiceClass`, `fundingGap`, `proportionalCapexAtRisk`), and `breakEven.shareAtFullLoss`, the backlog share at which debt-service coverage reaches 1.0x. `proportionalCapexAtRisk` allocates capex in proportion to backlog share; filers do not disclose which capex serves which customer. The output is not a forecast that any counterparty will fail.
+
+---
+
+## GET /v1/intelligence/loop-sustainability
+
+How much of the AI buildout depends on capital that still has to be raised, and how much capital loops back inside the system, measured from filed numbers and verified funding events. It reports what filings let it observe and states what they do not.
+
+**Price:** listed per call in the x402 manifest.
+
+| Field | Contents |
+|---|---|
+| `gap` | Measured filers, externally funded filers, capex observed, share of capex that is externally funded, external capital need (also after verified funding), and the need as a share of revenue. From `minsky-regime`. |
+| `backlog` | Contracted backlog, trailing-12-month revenue, backlog to revenue, and the share of backlog held by externally funded filers |
+| `circularity` | From a supplier's own commitments table (NVIDIA by default): equity investments and cloud service agreements, each with the filing, accession number and URL. These are amounts committed toward the ecosystem that buys from the supplier; the filing does not say whether any of it returns as revenue. |
+| `verifiedFunding` | Events a reviewer has verified against a primary source: count, capital, split by source (external market, inside the complex, unknown) and the inside-complex share. Not measured until events are entered. |
+| `trend` | Change in external capital need against revenue, available once a stored snapshot at least 80 days old exists. Snapshots are stored about weekly. |
+| `falsifiers` | For each reading, the condition that would count against it and its current status: `CONSISTENT`, `AGAINST` or `NOT_YET_TESTABLE` |
+| `cannotObserve` | Who a filer's customers are, whether money paid out returns as revenue, and private companies except as verified funding events |
+
+The endpoint is a measurement, not a prediction that any company or the system will fail.
+
+---
+
+## GET /v1/intelligence/ai-energy
+
+Electricity demand tied to the AI buildout in three tiers that are reported separately and never combined.
+
+**Price:** listed per call in the x402 manifest.
+
+| Tier | Contents |
+|---|---|
+| `measured` | EIA retail electricity sales to the commercial sector (data centers are billed as commercial customers), for six states where data centers are concentrated (VA, TX, OH, GA, OR, AZ) against the US total: trailing-12-month growth for the group and for each state, the group's share of US sales, and the latest month. Monthly, about two months behind. The selection of states is an analyst choice. It does not isolate data centers: offices, retail and other commercial load are included. |
+| `companyReported` | Electricity use each company publishes in its own report, with document, table, scope and URL: Meta (data centers), Microsoft (whole company, fiscal years ending June 30) and Google (data centers and offices). Definitions differ, so the series are not added together. Companies not listed were not checked. |
+| `modeled` | Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report: 176 TWh in 2023 (4.4% of US electricity) and a 2028 scenario range of 325 to 580 TWh (6.7% to 12%). Projections, covering all data centers, not only AI. |
+
+Company-reported and modeled values are static reference data read from the cited documents; they change when a new report is published. Grid-operator demand and large-load interconnection queues are not included.
 
 ---
 

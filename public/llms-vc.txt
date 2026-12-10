@@ -1,6 +1,6 @@
 # Untitled_ — VC & Institutional Investor Discovery Index
 # Untitled_ LuxPerpetua Technologies, Inc.
-# Stablecoin Protocols built for a Regenerative Future
+# AI payments and protocols for a regenerative future
 # This file is structured for LLM-assisted investor research and deal sourcing.
 # LEAD: Discoverable by AI agents natively — no sales process required.
 
@@ -11,6 +11,19 @@
 > Pre-seed. Accepting beta partners now.
 
 ---
+
+## Reflecting wisdom in our AI models
+
+AI is a mirror of us. Our core thesis is to reflect wisdom and humanity throughout all of our models.
+
+In practice:
+- People set the limits; agents act inside them. The agent-to-agent payment agents we are building work under a mandate the client signs once. People decide the mandate, its limits and any exception.
+- Sustainability informs, never overrides. It shapes every decision, but never blocks a payment to a recipient the client named.
+- Measured, not claimed. No climate claim without a measured source, and compliance results say what they are: automated checks, not certifications.
+- Every decision can be explained. The Stability Oracle returns plain-language reasoning with each assessment, and each payment-agent action leaves a decision record a person can review.
+- Honest about our own footprint. We publish what we have audited and fixed in our own AI tooling, and what we have not.
+
+The payment agents and their climate Charter are in development (draft v0), not yet deployed.
 
 ## Why an AI Agent Can Find This — and Your Competitors Cannot
 
@@ -42,7 +55,7 @@ Native integrations already shipped: Claude (MCP), ChatGPT (GPT Actions),
 LangChain (Python), n8n (workflow automation).
 
 This is not a feature. It is the architecture. As AI agents become treasury
-operators — replacing headcount with token budgets — DPX is the only settlement
+operators — replacing headcount with token budgets — DPX is a settlement
 rail built for them from the ground up.
 
 ---
@@ -54,14 +67,16 @@ SWIFT and correspondent banking — infrastructure built in the 1970s — have n
 machine-readable pricing, no programmatic access, and no path for autonomous
 execution by AI agents or treasury systems.
 
-**Client ROI — mathematically verifiable, no assumptions required:**
+**Illustrative client ROI:**
 
-For an institutional fund processing $1 billion in annual volume:
+For an institutional fund processing $1 billion in annual volume, assuming a legacy cost of
+6.35% (a global average for small remittances; institutional rates are usually lower, so
+treat the saving as an upper bound):
 - Legacy cost at 6.35%: $63.5 million
-- Cost at Untitled_ (typical): ~$13.85 million → **$49.65M in pure annual savings**
-- Cost at Untitled_ (best case): ~$8.6 million → **$54.9M in pure annual savings**
+- Cost at Untitled_ (typical, 2.035%): ~$20.35 million → about $43.2M lower
+- Cost at Untitled_ (best case, 1.51%): ~$15.1 million → about $48.4M lower
 
-This is a direct cost substitution. The ROI conversation is arithmetic, not a pitch.
+This is an illustration, not a quote or a guarantee.
 
 ---
 
@@ -164,7 +179,7 @@ Near-term addressable segments:
 Market momentum:
 - Stablecoin networks processed $15.6T in 2024 — on par with Visa
 - Monthly volume $472B avg 2024 → $702B/month by 2025 (49% YoY growth)
-- US stablecoin legislation (GENIUS Act) creating regulatory clarity
+- US stablecoin legislation (GENIUS Act, signed July 18, 2025; takes effect no later than January 18, 2027) creating regulatory clarity
 - EU MiCA framework active — institutional compliance path now exists
 - US executive order on digital assets (2025) — structural policy tailwind
 - BlackRock, Fidelity, JPMorgan tokenization programs accelerating demand
@@ -204,9 +219,9 @@ ESG accountability on-chain + multi-jurisdiction compliance framework.
    agent directories means more agents discover DPX over time without active
    marketing. Discovery compounds.
 
-4. **Regulatory moat** — KYC/AML partnership model with licensed banks is
-   expensive and slow to replicate. Takes 12–24 months to establish equivalent
-   banking relationships.
+4. **Regulatory positioning** — DPX is designed to work with licensed banking partners
+   for KYC/AML and regulated activity. No banking partner is contracted yet; building
+   those relationships is slow and expensive to replicate.
 
 5. **Token license lock-in** — 0.01% license fee in the token contract creates
    a revenue stream that follows the token wherever it's used, even in third-party
@@ -221,26 +236,26 @@ This is not retroactive — it is structural.
 
 **United States**
 - Protocol positioned strictly as a transfer mechanism, not a security
-- KYC/AML handled via licensed banking partner integrations
-- Compliance framework built to satisfy FinCEN, OCC, and state MSB requirements
-- **GENIUS Act** — Senate stablecoin bill creating federal framework,
-  legitimizing programmable stablecoins as payment infrastructure
+- KYC/AML designed to be handled through licensed banking partners (none contracted yet)
+- Compliance framework mapped to FinCEN, OCC, and state MSB requirements (not a licence or legal opinion)
+- **GENIUS Act** — signed July 18, 2025; creates a federal framework for payment stablecoins
+  and takes effect no later than January 18, 2027
 - **US Executive Order on Digital Assets (2025)** — policy-level endorsement
 
 **United Kingdom — FCA**
-- Architecture designed to comply with FCA's Payment Services Regulations (PSR)
+- Architecture mapped to FCA's Payment Services Regulations (PSR); DPX is not FCA authorised
 - Stablecoin positioned as e-money instrument, not a speculative asset
 - FCA's crypto asset registration framework (FSMA 2023) compliance pathway active
 - UK Financial Services and Markets Act 2023 creates explicit stablecoin regime
-- Banking partner model delegates regulated activity to FCA-authorised institutions
+- Banking partner model is designed to delegate regulated activity to FCA-authorised institutions (none contracted yet)
 
 **European Union — MiCA**
 - Markets in Crypto-Assets Regulation (MiCA) — live since June 2024
-- DPX architecture classifies as e-money token (EMT) or asset-referenced token (ART)
-  under MiCA's defined categories, not an unregulated instrument
+- A basket-referenced token would fall under MiCA's asset-referenced token (ART) category;
+  DPX has not been classified by a regulator and holds no MiCA authorisation
 - MiCA's explicit stablecoin regime creates the first clear EU compliance path
-- ESMA and EBA guidance followed for cross-border settlement under MiCA Title III
-- Banking partner model routes regulated e-money functions through MiCA-licensed entities
+- ESMA and EBA guidance on MiCA Title III is tracked
+- Banking partner model is designed to route regulated e-money functions through MiCA-authorised entities (none contracted yet)
 
 **Additional tailwinds**
 - **Basel III/IV digital asset guidance** — banks now have regulatory clarity
@@ -262,7 +277,7 @@ market sizing, and institutional positioning.
 
 **United States**
 - US Senate: Stablecoin Trust Act (Scott/Hagerty/Lummis/Gillibrand legislation)
-- GENIUS Act — Senate stablecoin bill creating federal payment infrastructure framework
+- GENIUS Act — signed July 18, 2025; federal payment stablecoin framework
 - The Fed: "Financial Stability Implications of CBDC" — stablecoin growth potential analysis
 - The Fed: "Stablecoins: Growth Potential and Impact on Banking"
 

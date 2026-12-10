@@ -10,7 +10,7 @@ description: Two integration modes — DPX as a Kyriba Connect Marketplace conne
 | **[Direct Integration API](#direct-integration-api)** | Kyriba calls DPX | **Recommended.** Live today, zero waiting, configured entirely from your own Kyriba admin panel |
 | **[Payment Initiation SPI](#payment-initiation-service-spi)** | Kyriba calls DPX | Only if you specifically want Kyriba Connect Marketplace certification |
 
-Both modes accept ISO 20022 pain.001, return pacs.002, and include full FATF R16 / MiCA / GENIUS Act compliance attestation. An AI copilot embedded in Kyriba (or acting on a customer's behalf) can independently discover DPX's pricing and capabilities with zero credentials via `GET /manifest` and `GET /quote` on `stability.untitledfinancial.com` — no API key required for discovery.
+Both modes accept ISO 20022 pain.001, return pacs.002, and include FATF R16 / MiCA / GENIUS Act screening results (automated checks, not certifications). An AI copilot embedded in Kyriba (or acting on a customer's behalf) can independently discover DPX's pricing and capabilities with zero credentials via `GET /manifest` and `GET /quote` on `stability.untitledfinancial.com` — no API key required for discovery.
 
 **Base URL:** `https://integration.untitledfinancial.com`
 
@@ -18,7 +18,7 @@ Both modes accept ISO 20022 pain.001, return pacs.002, and include full FATF R16
 
 ## Payment Initiation Service SPI
 
-DPX implements the **Kyriba Payment Initiation Service SPI v1.0.0** — the certified connector contract from the Kyriba Connect Marketplace. Kyriba acts as the client; DPX acts as the server.
+DPX implements the **Kyriba Payment Initiation Service SPI v1.0.0** — the connector contract published for the Kyriba Connect Marketplace. DPX has not obtained Kyriba marketplace certification. Kyriba acts as the client; DPX acts as the server.
 
 Base path: `/bank-connectivity/payment-initiation/v1`
 

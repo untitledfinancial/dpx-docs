@@ -124,8 +124,8 @@ This works today on any Claude plan — Free, Pro, Max, Team, or Enterprise. It'
 | `esg.lookup` | Resolve a company name, domain, or ticker to a LEI via GLEIF and return the full ESG score — no LEI required |
 | `esg.batch` | Screen up to 50 entities in one call (LEIs or names), results ranked by composite score |
 | `esg.watch` | Register an entity for ongoing ESG monitoring — fires a webhook when score shifts by ≥ N points |
-| `esg.portfolio` | Score an entire counterparty portfolio (up to 200 entities) — composite E/S/G, MiCA Article 72 status, SFDR PAI flags, worst offenders |
-| `oracle.governance` | Live governance score for any entity by LEI or name — GLEIF + World Bank WGI, tier and MiCA compliance flag |
+| `esg.portfolio` | Score an entire counterparty portfolio (up to 200 entities) — composite E/S/G, MiCA-related status, SFDR PAI flags, worst offenders |
+| `oracle.governance` | Live governance score for any entity by LEI or name — GLEIF + World Bank WGI, tier and MiCA-related flag |
 | `intelligence.tectonic` | Structural fault stress across 22 nodes — demographic, fiscal, environmental, infrastructure, geopolitical; years to rupture per fault line |
 | `intelligence.aftershock` | Secondary wave modeling after a primary cascade — three waves covering immediate effects, policy rebounds, and structural lock-in |
 | `intelligence.contagion` | Network contagion simulation across 30 nodes — R-value trajectory, superspreaders, containment forecast |
@@ -205,7 +205,7 @@ This works today on any Claude plan — Free, Pro, Max, Team, or Enterprise. It'
 - *"Price a $2M cross-border settlement at ESG score 75"*
 - *"Price a $500K domestic USD settlement — what's the all-in fee with no FX?"*
 - *"Compare our fees to Stripe and SWIFT for a $500K transfer"*
-- *"What's the Sovereign tier volume discount and what does it save us monthly?"*
+- *"What are DPX's current fees, and is any volume discount applied?"*
 
 **Oracle and conditions:**
 - *"Is the oracle stable enough to execute a $5M settlement today?"*

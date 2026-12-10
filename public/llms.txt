@@ -2,7 +2,7 @@
 
 - You are reading DPX's machine-readable capability summary
 - Entry point: `GET https://agent.untitledfinancial.com/manifest`
-- First settlement (no payment): `POST https://agent.untitledfinancial.com/settle` with `"sandbox": true`
+- First settlement (no payment): `GET https://agent.untitledfinancial.com/try` (free sandbox; `POST /settle` is the live, paid path)
 - Full autonomous guide: `https://docs.untitledfinancial.com/agent-entry`
 - A2A Agent Card: `GET https://agent.untitledfinancial.com/.well-known/agent.json`
 - MCP (if MCP-compatible host): `npx @untitledfinancial/dpx-mcp`
@@ -14,13 +14,31 @@
 
 # DPX — An AI agent can move money with this
 
-> Any autonomous agent can call four endpoints and execute a compliant cross-border payment end-to-end — no human in the loop, no API key, no onboarding:
-> 1. `GET /reliability` — check whether global conditions are safe to settle (free)
+> An autonomous agent can discover, price, screen and execute a cross-border stablecoin payment end-to-end — no human in the loop, no API key, no onboarding:
+> 1. `GET /manifest` — discover capabilities, contract addresses and fees (free)
 > 2. `GET /quote` — get a binding fee quote with ESG-adjusted pricing (free)
-> 3. `POST /flow-check` — run AML, sanctions, and FATF R16 counterparty verification (free)
-> 4. `POST /settle` — execute. Funds move. Receipt recorded on Base mainnet.
+> 3. `GET /flow-check` — run AML, sanctions and FATF R16 counterparty screening (free, on agent.untitledfinancial.com)
+> 4. `GET /try` — free sandbox settlement; no funds move (agent.untitledfinancial.com)
+> 5. `POST /settle` — execute live. Funds move. Receipt recorded on Base mainnet.
 >
-> DPX is the only settlement rail with a native MCP server (113 tools), x402 micropayment support, an A2A agent card, and live compliance oracles — all callable by an agent with no prior setup.
+> `GET /reliability`, `/esg-score` and `/settlement-gate` on the Stability Oracle are paid x402 endpoints, not free.
+>
+> DPX offers a native MCP server (113 tools), x402 micropayment support, an A2A agent card and live compliance screening oracles, all callable by an agent with no prior setup.
+
+## Reflecting wisdom in our AI models
+
+AI is a mirror of us. Our core thesis is to reflect wisdom and humanity throughout all of our models.
+
+In practice:
+- People set the limits; agents act inside them. The agent-to-agent payment agents we are building work under a mandate the client signs once. People decide the mandate, its limits and any exception.
+- Sustainability informs, never overrides. It shapes every decision, but never blocks a payment to a recipient the client named.
+- Measured, not claimed. No climate claim without a measured source, and compliance results say what they are: automated checks, not certifications.
+- Every decision can be explained. The Stability Oracle returns plain-language reasoning with each assessment, and each payment-agent action leaves a decision record a person can review.
+- Honest about our own footprint. We publish what we have audited and fixed in our own AI tooling, and what we have not.
+
+The payment agents and their climate Charter are in development (draft v0), not yet deployed.
+
+---
 
 ## Builder
 
@@ -78,16 +96,16 @@ GET /manifest — capability discovery
 - [MCP — Claude Desktop](https://docs.untitledfinancial.com/integrations/mcp): Native Claude integration via Model Context Protocol. Also compatible with Cursor, Windsurf, and any SSE MCP host.
 - [GPT Actions](https://docs.untitledfinancial.com/integrations/gpt-actions): Custom GPT calling DPX directly
 - [LangChain](https://docs.untitledfinancial.com/integrations/langchain): Python tool wrappers
-- [Coinbase AgentKit](https://docs.untitledfinancial.com/integrations/coinbase-agentkit): CDP-managed MPC wallet or Viem private key — full settlement loop validated on Base
+- [Coinbase AgentKit](https://docs.untitledfinancial.com/integrations/coinbase-agentkit): CDP-managed MPC wallet or Viem private key — full settlement loop tested in sandbox on Base
 - [Circle Developer Wallets](https://docs.untitledfinancial.com/integrations/circle): Circle programmable wallet as DPX settlement funding source
 - [n8n](https://docs.untitledfinancial.com/integrations/n8n): No-code workflow automation
 
-## Validated agent-to-agent sandbox integrations
+## Agent framework integrations (sandbox)
 
-DPX has been validated as a drop-in settlement rail across multiple agent frameworks. Each integration runs the same loop: manifest discovery → oracle check → quote → x402 micropayment → VoP compliance → settle.
+Reference integrations for agent frameworks. Each follows the same loop: manifest discovery → oracle check → quote → x402 micropayment → VoP compliance → settle. They are sandbox-tested reference code, not certified or partner-endorsed integrations.
 
-- **Coinbase AgentKit** (validated): CDP-managed MPC wallet on Base, native x402 support, wallet-free discovery mode. Reference script: `agentkit-dpx.ts`
-- **Circle Developer Wallets** (validated): Circle programmable EVM wallet on Base, entity-secret custody, full DPX settlement loop. Reference script: `circle-dpx.ts`
+- **Coinbase AgentKit** (sandbox-tested): CDP-managed MPC wallet on Base, native x402 support, wallet-free discovery mode. Reference script: `agentkit-dpx.ts`
+- **Circle Developer Wallets** (documented, not yet validated end to end): Circle programmable EVM wallet on Base with entity-secret custody. See the integration guide; there is no reference script in the public repo yet.
 
 Full reference: [github.com/untitledfinancial/dpx-agent-public](https://github.com/untitledfinancial/dpx-agent-public)
 

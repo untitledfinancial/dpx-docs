@@ -2,6 +2,19 @@
 
 > DPX is a cross-border settlement rail with a TypeScript SDK, REST API, webhook receiver, on-chain Solidity contract, and Cloudflare Workers infrastructure. No auth required for pricing endpoints. Deploy to Base Sepolia in minutes.
 
+## Reflecting wisdom in our AI models
+
+AI is a mirror of us. Our core thesis is to reflect wisdom and humanity throughout all of our models.
+
+In practice:
+- People set the limits; agents act inside them. The agent-to-agent payment agents we are building work under a mandate the client signs once. People decide the mandate, its limits and any exception.
+- Sustainability informs, never overrides. It shapes every decision, but never blocks a payment to a recipient the client named.
+- Measured, not claimed. No climate claim without a measured source, and compliance results say what they are: automated checks, not certifications.
+- Every decision can be explained. The Stability Oracle returns plain-language reasoning with each assessment, and each payment-agent action leaves a decision record a person can review.
+- Honest about our own footprint. We publish what we have audited and fixed in our own AI tooling, and what we have not.
+
+The payment agents and their climate Charter are in development (draft v0), not yet deployed.
+
 ## Stack
 
 - **Settlement Agent**: Cloudflare Worker (TypeScript) — `agent.untitledfinancial.com`
@@ -23,7 +36,7 @@ const dpx = new DPXClient(); // points to production by default
 
 // Get a quote
 const quote = await dpx.quote({ amountUsd: 500_000, hasFx: true, esgScore: 75 });
-console.log(quote.fees.total.pct + '%');  // "1.385%"
+console.log(quote.fees.total.pct + '%');  // e.g. "2.035%" (cross-border, ESG 75)
 console.log(quote.stabilityScore.status); // "STABLE"
 
 // Execute a settlement (sandbox mode)
@@ -258,7 +271,7 @@ MERCURY_API_KEY=sandbox_... npm test
 
 ## Agent framework integrations
 
-Reference integrations for validated agent frameworks — each runs the full DPX settlement loop using that framework's native wallet:
+Reference integrations for agent frameworks (sandbox-tested reference code) — each follows the full DPX settlement loop using that framework's native wallet:
 
 - [Coinbase AgentKit](https://docs.untitledfinancial.com/integrations/coinbase-agentkit): CDP MPC wallet or Viem, native x402, full settlement loop
 - [Circle Developer Wallets](https://docs.untitledfinancial.com/integrations/circle): Circle programmable EVM wallet, entity secret custody
