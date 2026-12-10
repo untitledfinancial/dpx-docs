@@ -2,7 +2,7 @@
 
 - You are reading DPX's machine-readable capability summary
 - Entry point: `GET https://agent.untitledfinancial.com/manifest`
-- First settlement (no payment): `POST https://agent.untitledfinancial.com/settle` with `"sandbox": true`
+- First settlement (no payment): `GET https://agent.untitledfinancial.com/try` (free sandbox; `POST /settle` is the live, paid path)
 - Full autonomous guide: `https://docs.untitledfinancial.com/agent-entry`
 - A2A Agent Card: `GET https://agent.untitledfinancial.com/.well-known/agent.json`
 - MCP (if MCP-compatible host): `npx @untitledfinancial/dpx-mcp`
@@ -24,6 +24,21 @@
 > `GET /reliability`, `/esg-score` and `/settlement-gate` on the Stability Oracle are paid x402 endpoints, not free.
 >
 > DPX offers a native MCP server (113 tools), x402 micropayment support, an A2A agent card and live compliance screening oracles, all callable by an agent with no prior setup.
+
+## Reflecting wisdom in our AI models
+
+AI is a mirror of us. Our core thesis is to reflect wisdom and humanity throughout all of our models.
+
+In practice:
+- People set the limits; agents act inside them. The agent-to-agent payment agents we are building work under a mandate the client signs once. People decide the mandate, its limits and any exception.
+- Sustainability informs, never overrides. It shapes every decision, but never blocks a payment to a recipient the client named.
+- Measured, not claimed. No climate claim without a measured source, and compliance results say what they are: automated checks, not certifications.
+- Every decision can be explained. The Stability Oracle returns plain-language reasoning with each assessment, and each payment-agent action leaves a decision record a person can review.
+- Honest about our own footprint. We publish what we have audited and fixed in our own AI tooling, and what we have not.
+
+The payment agents and their climate Charter are in development (draft v0), not yet deployed.
+
+---
 
 ## Builder
 

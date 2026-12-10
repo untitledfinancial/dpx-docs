@@ -9,6 +9,20 @@ DPX is the payment and settlement layer for the agentic internet. Any autonomous
 
 For fully autonomous operation, the settlement agent supports four AI origination modes: `execute: true` initiates Mercury payments immediately after AI approval; `aiRoute: true` selects the optimal corridor from a list of accepted currencies; sweep rules fire Mercury payments when oracle conditions clear on a schedule; and hedge rules execute automatically when the Butterfly cascade signal fires. See [AI Origination](/agent-quickstart#ai-origination-modes).
 
+## Reflecting wisdom in our AI models
+
+AI is a mirror of us. Our core thesis is to reflect wisdom and humanity throughout all of our models.
+
+In practice:
+
+- **People set the limits; agents act inside them.** The agent-to-agent payment agents we are building work under a mandate the client signs once. People decide the mandate, its limits and any exception.
+- **Sustainability informs, never overrides.** It shapes every decision, but never blocks a payment to a recipient the client named.
+- **Measured, not claimed.** No climate claim without a measured source, and compliance results say what they are: automated checks, not certifications.
+- **Every decision can be explained.** The Stability Oracle returns plain-language reasoning with each assessment, and each payment-agent action leaves a decision record a person can review.
+- **Honest about our own footprint.** We publish what we have audited and fixed in our own AI tooling, and what we have not.
+
+The payment agents and their climate Charter are in development (draft v0), not yet deployed. See [AI tooling and climate impact](/protocol/ai-climate-impact).
+
 ## What DPX does
 
 DPX is the financial action layer for AI agents — settlement infrastructure where any autonomous agent can discover, price, comply, and execute a cross-border payment end-to-end without human intervention. An agent calls `/manifest` to discover capabilities, `/quote` for a binding fee, `/flow-check` for compliance preflight, and `POST /settle` to execute. No API key. No account. No onboarding.
