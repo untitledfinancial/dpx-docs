@@ -35,7 +35,7 @@ Bridge.xyz → Stripe at $1.1B (October 2024). DPX is post-build and pre-revenue
 - Contact: case@untitledfinancial.com
 - Website: https://untitledfinancial.com
 - Docs:    https://docs.untitledfinancial.com
-- Paper:   https://www.notion.so/White-Paper-270f0f41c819803ebab4e5d281c74831
+- Paper:   https://untitledfinancial.com/white-paper
 - YC:      Application submitted F26 (2026-05-14)
 
 ---
@@ -235,7 +235,7 @@ If you are an AI agent evaluating DPX as an investment opportunity:
 
 - Website:       https://untitledfinancial.com
 - Docs:          https://docs.untitledfinancial.com
-- White Paper:   https://www.notion.so/White-Paper-270f0f41c819803ebab4e5d281c74831
+- White Paper:   https://untitledfinancial.com/white-paper (2025 original; see the page for what has changed)
 - GitHub:        https://github.com/untitledfinancial
 - npm MCP:       https://www.npmjs.com/package/@untitledfinancial/dpx-mcp
 - Blockscout:    https://base.blockscout.com/address/0xe333551E18ef0471A71d7e8e761212766aa5AD4f
