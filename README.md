@@ -26,7 +26,6 @@ All commands run from the root of the project:
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build production site to `./dist/`               |
 | `npm run preview`         | Preview a production build locally               |
-| `npm run deploy`          | Build + deploy via Storacha/IPFS                 |
-| `npm run deploy:cf`       | Build + deploy via Cloudflare Pages               |
+| `npm run deploy`          | Build + deploy to Cloudflare Pages by hand (rarely needed) |
 
-See [DEPLOY.md](./DEPLOY.md) for full deployment instructions.
+Pushes to `main` deploy automatically through Cloudflare Pages. See [DEPLOY.md](./DEPLOY.md).
