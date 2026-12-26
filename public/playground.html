@@ -537,25 +537,27 @@ async function runQuote() {
   var data = await go(url);
   document.getElementById('quote-raw').textContent = JSON.stringify(data, null, 2);
 
-  if (data.error) {
-    data = {
-      coreFee:0.0085, fxFee:isFx?0.004:0,
-      esgFee:(100-esgScore)/20000, licenseFee:0.0001,
-      totalFeePercent:0.0085+(isFx?0.004:0)+(100-esgScore)/20000+0.0001,
-      quoteId:'ESTIMATED'
-    };
+  // The live /quote returns fees.{core,fx,esg,license,total}.{pct,usd}; core and FX come from the router.
+  // If the quote fails, estimate with the router's current rates (150 bps core, 40 bps FX).
+  var f = data && data.fees;
+  if (data.error || !f || !f.total) {
+    var est = { core:0.015, fx:isFx?0.004:0, esg:(100-esgScore)/20000, license:0.0001 };
+    est.total = est.core+est.fx+est.esg+est.license;
+    f = {};
+    Object.keys(est).forEach(function(k){ f[k] = { pct: est[k]*100, usd: amount*est[k] }; });
+    data.quoteId = 'ESTIMATED';
   }
 
-  var dpxPct = (data.totalFeePercent||data.total_fee_percent||0.0138)*100;
-  var dpxUsd = data.totalFeeUsd||data.total_fee_usd||(amount*dpxPct/100);
+  var dpxPct = f.total.pct;
+  var dpxUsd = f.total.usd;
   var bankUsd = amount*bankRate/100;
   var savings = bankUsd-dpxUsd;
   var savePct = (savings/bankUsd*100).toFixed(1);
 
-  var core = ((data.coreFee||0.0085)*100).toFixed(2);
-  var fx   = ((data.fxFee||0)*100).toFixed(2);
-  var esgF = ((data.esgFee||0)*100).toFixed(2);
-  var lic  = ((data.licenseFee||0.0001)*100).toFixed(2);
+  var core = (f.core ? f.core.pct : 0).toFixed(2);
+  var fx   = (f.fx ? f.fx.pct : 0).toFixed(2);
+  var esgF = (f.esg ? f.esg.pct : 0).toFixed(2);
+  var lic  = (f.license ? f.license.pct : 0.01).toFixed(2);
 
   document.getElementById('quote-result-wrap').innerHTML =
     '<div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:8px">'+

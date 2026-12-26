@@ -46,11 +46,11 @@
                   "network": "base",
                   "chainId": 8453,
                   "fees": {
-                    "coreBps": 85,
+                    "coreBps": 150,
                     "fxBps": 40,
                     "licenseBps": 1,
                     "esgMaxBps": 50,
-                    "typicalTotalBps": 138.5
+                    "typicalTotalBps": 203.5
                   }
                 }
               }
@@ -314,14 +314,14 @@
       "ManifestFees": {
         "type": "object",
         "properties": {
-          "coreBps":          { "type": "number", "example": 85 },
+          "coreBps":          { "type": "number", "example": 150 },
           "fxBps":            { "type": "number", "example": 40 },
           "licenseBps":       { "type": "number", "example": 1 },
           "esgMaxBps":        { "type": "number", "example": 50 },
           "esgFormula":       { "type": "string", "example": "(100 - esgScore) / 200" },
-          "typicalTotalBps":  { "type": "number", "example": 138.5 },
-          "worstCaseTotalBps":{ "type": "number", "example": 176 },
-          "bestCaseTotalBps": { "type": "number", "example": 86 }
+          "typicalTotalBps":  { "type": "number", "example": 203.5 },
+          "worstCaseTotalBps":{ "type": "number", "example": 241 },
+          "bestCaseTotalBps": { "type": "number", "example": 151 }
         }
       },
       "Contracts": {
@@ -407,9 +407,9 @@
       "TotalFeeLine": {
         "type": "object",
         "properties": {
-          "bps": { "type": "number", "example": 138.5 },
+          "bps": { "type": "number", "example": 203.5 },
           "pct": { "type": "number", "example": 2.035 },
-          "usd": { "type": "number", "example": 13850 }
+          "usd": { "type": "number", "example": 20350 }
         }
       },
       "FeeVerification": {

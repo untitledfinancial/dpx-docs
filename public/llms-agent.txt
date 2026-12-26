@@ -182,7 +182,7 @@ Key fields for agent decision-making:
 ## Fee calculation (for agents that want to pre-compute)
 
 ```
-coreFee    = amount × 0.0085
+coreFee    = amount × coreBps / 10000   // 150 bps today; read GET /fee-schedule (live from the router)
 fxFee      = isCrossCurrency ? amount × 0.0040 : 0
 esgFee     = amount × ((100 - esgScore) / 100) × 0.0050
 licenseFee = amount × 0.0001
