@@ -229,7 +229,7 @@ Agent B doesn't need to run any checks manually. At `POST /invoice/{id}/pay` DPX
 | Oracle gate | Blocks settlement if global conditions are UNSTABLE |
 | AML screen | Sanctions + graph risk on both addresses |
 | FATF R16 | Travel Rule compliance |
-| ESG score | Adjusts fee based on counterparty ESG score |
+| ESG contribution | A flat share of every payment, redistributed to impact programs (the deployed router still applies a score-based rate until the new rail ships) |
 | AI decision | `aiDecision: EXECUTE / HOLD / BLOCK` with confidence + reasoning |
 
 Everything is in the receipt.

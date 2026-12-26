@@ -100,7 +100,7 @@ const esg = await fetch('https://esg.untitledfinancial.com/score?lei=7LTWFZYICNS
   .then(r => r.json());
 
 console.log(esg.score);        // 74
-console.log(esg.feePct);       // 0.0013 (13 bps — sliding scale from score)
+console.log(esg.feePct);       // 0.0013 (13 bps: the current router's score-based rate)
 
 // 2. Quote with ESG score baked in
 const { quote } = await fetch(
@@ -116,7 +116,7 @@ const route = await fetch('https://stability.untitledfinancial.com/stability/sta
 console.log(route.recommended); // "EURC" — no FX exposure for EUR destinations
 ```
 
-ESG fees are on a sliding scale: score 100 → 0 bps, score 0 → 50 bps. 100% of ESG fees are redistributed to on-chain impact programs.
+DPX is moving to a flat ESG contribution: the same share of every payment, 100% redistributed to on-chain impact programs, with no scoring. Until the new rail ships, the deployed router still applies the score-based rate (score 100 → 0 bps, score 0 → 50 bps), and `feePct` reports that rate.
 
 ---
 
