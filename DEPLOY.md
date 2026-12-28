@@ -41,7 +41,7 @@ STORACHA_PROOF=...base64    # from w3 delegation create | base64
 ### Step 3 — Deploy
 
 ```bash
-cd /Users/victoriacase/Documents/GitHub/dpx-docs
+cd /path/to/dpx-docs
 npm run deploy
 ```
 
@@ -101,7 +101,7 @@ Use this if load speed becomes a concern. The Storacha IPFS gateway can be slowe
 ### Step 1 — Push to GitHub
 
 ```bash
-cd /Users/victoriacase/Documents/GitHub/dpx-docs
+cd /path/to/dpx-docs
 git remote add origin https://github.com/YOUR_USERNAME/dpx-docs.git
 git push -u origin main
 ```
