@@ -3,7 +3,7 @@ title: Intelligence API
 description: Per-call macro, climate, geopolitical, ESG, systemic risk, and predictive intelligence — x402 micropayments and API key access on intelligence.untitledfinancial.com.
 ---
 
-Standalone per-call data product. 26 intelligence endpoints covering climate, planetary health, credit stress, supply chain, energy transition, entity ESG, financial shock cascades, structural geopolitical instability, commodity markets, sovereign debt, physical water risk, financial network topology, G10/EM currency stress, TNFD-aligned nature risk, butterfly effect cascade, tectonic structural stress, aftershock secondary waves, contagion network simulation, resonance phase alignment detection, gender-economic risk and opportunity signals, shipping and logistics stress, FX settlement corridor intelligence, regime transition probabilities, AI-sector volatility and positioning, debt-service and funding structure of AI-infrastructure filers, supplier customer concentration, counterparty what-if stress, loop sustainability, tiered AI electricity demand, prediction ledger, and causal signal graph.
+Standalone per-call data product. 50 intelligence endpoints covering climate, planetary health, credit stress, supply chain, energy transition, entity ESG, financial shock cascades, structural geopolitical instability, commodity markets, sovereign debt, physical water risk, financial network topology, G10/EM currency stress, TNFD-aligned nature risk, butterfly effect cascade, tectonic structural stress, aftershock secondary waves, contagion network simulation, resonance phase alignment detection, gender-economic risk and opportunity signals, shipping and logistics stress, FX settlement corridor intelligence, regime transition probabilities, AI-sector volatility and positioning, debt-service and funding structure of AI-infrastructure filers, supplier customer concentration, counterparty what-if stress, loop sustainability, tiered AI electricity demand, prediction ledger, and causal signal graph.
 
 **Base URL:** `https://intelligence.untitledfinancial.com`
 
@@ -1794,13 +1794,13 @@ See [Predictive Intelligence Layer](/protocol/predictive-intelligence) for full 
 
 ---
 
-## GET /intelligence/48h-call — $0.50
+## GET /v1/intelligence/48h-call — $0.50
 
 Structured 48-hour macro forward view. Returns a regime assessment, top risks ranked by severity and timeframe, per-corridor settlement guidance, and a settlement recommendation (PROCEED / PROCEED_WITH_CAUTION / DELAY_24H / DELAY_48H). Synthesized from chaos-score, FX corridors, commodity heat-check, and transition-risk signals. Cached 4 hours.
 
 ```bash
 curl -H "X-PAYMENT: $PAYMENT_TOKEN" \
-  https://intelligence.untitledfinancial.com/intelligence/48h-call
+  https://intelligence.untitledfinancial.com/v1/intelligence/48h-call
 ```
 
 ```json
@@ -1842,6 +1842,108 @@ curl -H "X-PAYMENT: $PAYMENT_TOKEN" \
 - `PROCEED_WITH_CAUTION` — elevated risk or some corridors degraded; check `corridorGuidance`
 - `DELAY_24H` — significant stress; recheck in 24 hours
 - `DELAY_48H` — severe regime or systemic signal active
+
+---
+
+## GET /v1/intelligence/composite — $1.00
+
+DPX Composite Index — single 0–100 systemic risk score aggregated from 19 intelligence endpoints across financial, climate, economic, and structural domains. Includes 30/60/90-day prediction preview from DPX lead/lag signal architecture.
+
+Output fields: `schemaVersion`, `dataQuality`, `compositeScore`, `regime`, `percentile`, `categories`, `signals`, `predictionPreview`, `topRisks`, `excluded`, `endpointCount`, `generatedAt`, `cacheHit`.
+
+Quality contract: requires `compositeScore`, `dataQuality.liveSignals`; minimum completeness 0.8.
+
+---
+
+## GET /v1/intelligence/synthesis — $1.00
+
+DPX Prediction Oracle — forward probability distributions at 30, 60, and 90-day horizons using only DPX's own oracle signals. Lead/lag signal architecture: climate, tectonic, water-risk, gender-risk as lead signals; resonance and mycelium as amplifiers. No external prediction markets used.
+
+Output fields: `synthesisScore`, `dataQuality`, `currentRegime`, `momentumDirection`, `horizons`, `driverAnalysis`, `crossSignalCorrelations`, `synthesis`, `methodology`, `generatedAt`, `cacheHit`.
+
+Quality contract: requires `synthesisScore`, `dataQuality.liveSignals`; minimum completeness 0.75.
+
+---
+
+## GET /v1/intelligence/political-risk — $0.50
+
+Political risk intelligence — composite score across policy uncertainty (Baker-Bloom-Davis EPU), geopolitical risk (Caldara-Iacoviello GPR index), World Bank governance quality, electoral cycle risk, active sanctions regimes, and social cohesion stress. Settlement implications per corridor included.
+
+Quality contract: requires `policyUncertainty.*`, `geopoliticalRisk.worldUncertainty`, `governanceQuality.*`; minimum completeness 0.75.
+
+---
+
+## GET /v1/intelligence/black-swan — $0.75
+
+Framework for shocks with no historical precedent. Reads which path the market took after past shocks with similar features (fast recovery, prolonged drawdown, regime change), using measured 1929, 1987, 2000-02, 2001, 2007-09 and 2020 episodes, and reports sector behaviour in each, classes of action institutions weigh, the generic crisis sequence and live market tripwires. It does not forecast a shock or give advice.
+
+---
+
+## GET /v1/intelligence/ai-security-shock — $0.75
+
+Scenario analysis of an equity sell-off after a state-linked compromise of the largest AI developers. Severity is anchored to the measured distribution of 20-session Nasdaq Composite returns; the index impact reflects the share of the index held by AI-led technology (techWeightPct, default 35). Returns the transmission channels the inputs activate, live tripwires on volatility, credit, rates and the dollar, a phase map from the first hours to 90 days, recovery signals, measured past episodes and an optional linear portfolio sensitivity. It does not forecast the event or give advice.
+
+---
+
+## GET /v1/intelligence/country-profile — $0.10
+
+Country sustainability profile — country-level environmental, social and governance percentile scores for ~200 economies from World Bank data, with income-group-relative scores. Not a company score.
+
+Output fields: `generatedAt`, `dataFetchedAt`, `country`, `scope`, `overall`, `overallIncomeGroup`, `pillars`, `indicators`, `missing`, `coverage`, `confidence`, `methodology`, `limitations`.
+
+---
+
+## GET /v1/intelligence/women-country — $0.10
+
+Women's economic position by country — financial access, participation and leadership, and asset-ownership indicators from World Bank open data, with raw values, survey year, basis and percentile scores. No composite score. Not a company score.
+
+Output fields: `generatedAt`, `dataFetchedAt`, `country`, `scope`, `pillars`, `indicators`, `accountOwnership`, `missing`, `notIntegrated`, `quality`, `confidence`, `methodology`, `limitations`.
+
+See [Women and the economy](/api/women-and-economy/).
+
+---
+
+## GET /v1/intelligence/women-entity — $0.25
+
+Entity gender evidence — company-reported UK statutory gender pay gap records (the issuer and its UK employing subsidiaries) and Australian Workplace Gender Equality Agency workforce and governing body counts, each with scope, year and sources, plus country-level context. An evidence panel, not a rating.
+
+Output fields: `entity`, `resolution`, `payGap`, `australia`, `boardGenderDiversity`, `jurisdictionContext`, `methodology`, `limitations`.
+
+See [Women and the economy](/api/women-and-economy/).
+
+---
+
+## GET /v1/intelligence/sfdr-dashboard — $0.25
+
+Output fields: `generatedAt`, `cacheHit`, `address`, `sfdrClassification`, `sfdrNote`, `esgFlags`, `pai`, `disclosureReadiness`, `csrdRelevance`, `methodology`, `limitations`.
+
+---
+
+## GET /v1/intelligence/entity/sfdr-dashboard — $0.25
+
+SFDR PAI indicators for an issuer, as inputs to a fund-level Article 8/9 assessment, identified by isin=, cusip=, figi=, ticker=, cik= or lei= (institutional, no wallet).
+
+---
+
+## GET /v1/intelligence/entity/taxonomy-alignment — $0.25
+
+EU Taxonomy alignment classification for an issuer identified by isin=, cusip=, figi=, ticker=, cik= or lei=; optional sector.
+
+---
+
+## GET /v1/intelligence/defi-glossary — $0.25
+
+Output fields: `label`, `count`, `records`, `synthesis`, `generatedAt`, `cacheHit`, `source`, `disclaimer`.
+
+---
+
+## GET /v1/intelligence/defi-research — $0.25
+
+Output fields: `label`, `count`, `records`, `synthesis`, `generatedAt`, `cacheHit`, `source`, `disclaimer`.
+
+---
+
+## GET /v1/intelligence/history — $0.10
 
 ---
 
