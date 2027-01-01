@@ -3,6 +3,10 @@ title: Stability Oracle
 description: DPX Stability Oracle v9.0 — 11-layer architecture, USD structural health monitoring, AI intelligence synthesis, and cross-validated signals from independent non-US sources.
 ---
 
+:::note[DPX is a payment rail]
+DPX settles stablecoins that other firms issue and is not basket backed. Since January 1, 2027 the oracle only gates settlement on the USDC peg, and it makes no on-chain basket or fee adjustments. Basket and "basket action" outputs described below are informational only.
+:::
+
 > **Proprietary technology.** The Stability Oracle architecture, signal pipeline, weighting model, AI synthesis methodology, and source code are proprietary intellectual property of Untitled_ LuxPerpetua Technologies, Inc.
 
 The DPX Stability Oracle v9.0 is an 11-layer signal pipeline that aggregates 32+ real-world data sources into a single actionable confidence score — with an AI intelligence layer that synthesises every signal into a plain-language briefing for treasury and risk teams. It runs 11 independent signal-gathering layers (indexed 0–10), fetched in parallel, feeding into five downstream synthesis stages — Tech Supply Chain, Cross-Body Integration, Macro Signals, Predictive Signals, and the Recommendation Engine — plus an optional AI reasoning pass, with active war mitigation protocols and 30–90 day early warning signals.
@@ -67,7 +71,7 @@ Four independent FX sources cross-validated in real time. All basket currencies 
 ### Layer 4 — Basket Verification
 **Real-time on-chain vs. API comparison**
 
-Queries Base network + 3 FX APIs, computes DPX basket value on-chain, and compares to API calculation. If computed basket diverges from on-chain by more than peg tolerance, a peg alert is raised immediately. Agents should hold large settlements when `peg.deviationBps >= 50`.
+Checks the USDC peg (Chainlink USDC/USD against $1.00). Settlement holds when `peg.deviationBps >= 50`. The legacy on-chain basket is still read and reported as `peg.basketStatus`, for information only; it never holds a payment.
 
 ---
 
@@ -250,7 +254,7 @@ The Stability Oracle includes a fully autonomous adaptive layer that continuousl
 
 **Policy execution safety gates:**
 
-Before any on-chain call to `BasketPegManager` or `StabilityFeeController`, the adaptive layer must clear several independent safety gates: a calibrated-confidence minimum, circuit breakers that halt execution after repeated failures, a mandatory cooling period between on-chain executions, hard-coded bounds on the maximum size and direction of any adjustment, and blocked regimes (e.g. active catastrophe or nuclear-escalation scenarios) during which no automated adjustment is permitted at all. The exact thresholds and bound values are proprietary and intentionally not published.
+The adaptive layer makes no on-chain calls. Recommendations are logged, and no basket or fee adjustment is sent to any contract.
 
 **Adaptive weight bounds:**
 

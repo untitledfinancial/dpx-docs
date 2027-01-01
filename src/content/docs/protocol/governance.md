@@ -3,11 +3,11 @@ title: Protocol Governance
 description: How DPX protocol parameters are governed on-chain by the company, with full public auditability.
 ---
 
-DPX protocol parameters — fee rates, basket weights, ESG redistribution allocations, and oracle configurations — are governed on-chain by the company through `PolicyManager`. No parameter can be changed silently or off-chain. Every change is publicly verifiable on Base mainnet.
+DPX protocol parameters — fee rates, ESG redistribution allocations, and oracle configurations — are governed on-chain by the company through `PolicyManager`. No parameter can be changed silently or off-chain. Every change is publicly verifiable on Base mainnet.
 
 ## How it works
 
-All protocol parameters are controlled by `PolicyManager` (`0x741f3179786d9f72e134BdC699D6604eaB250D6E`). No fee rate, basket weight, redistribution allocation, or oracle authorization can be changed without a transaction through this contract.
+All protocol parameters are controlled by `PolicyManager` (`0x741f3179786d9f72e134BdC699D6604eaB250D6E`). No fee rate, redistribution allocation, or oracle authorization can be changed without a transaction through this contract.
 
 **What PolicyManager controls:**
 
@@ -16,7 +16,6 @@ All protocol parameters are controlled by `PolicyManager` (`0x741f3179786d9f72e1
 | Core transfer fee | Published on-chain | PolicyManager → StabilityFeeController |
 | FX conversion fee | Published on-chain | PolicyManager → StabilityFeeController |
 | ESG redistribution allocations | Ocean 30% / Renewable 25% / Forest 20% / Climate 15% / Water 10% | PolicyManager → ESGRedistribution |
-| Basket currency weights | USD / EUR / GBP / JPY / CNY · based on IMF SDR pool recommendations | PolicyManager → BasketPegManager |
 | Oracle authorisation | ESG Oracle wallet address | PolicyManager → ESGCompliance |
 
 Every parameter change is:
@@ -28,14 +27,12 @@ This is the institutional governance standard: **no off-chain admin panels, no b
 
 ## Transparency
 
-All contracts are verified on Base Blockscout. Any change to any protocol parameter can be independently confirmed:
+Any change to a fee rate can be independently confirmed on the router (its source is not yet verified on Basescan):
 
 ```bash
-# Check current fee configuration
-cast call 0x741f3179786d9f72e134BdC699D6604eaB250D6E "getFeeConfig()" --rpc-url https://mainnet.base.org
-
-# Check basket weights
-cast call 0xB5071fA48B92e3652701053eEd8826ab94014AaA "getBasketWeights()" --rpc-url https://mainnet.base.org
+# Check the router's current fee rates (basis points)
+cast call 0xe333551E18ef0471A71d7e8e761212766aa5AD4f "coreFeeBps()" --rpc-url https://mainnet.base.org
+cast call 0xe333551E18ef0471A71d7e8e761212766aa5AD4f "fxFeeBps()" --rpc-url https://mainnet.base.org
 
 # Check authorised ESG oracle address
 cast call 0x7717e89bC45cBD5199b44595f6E874ac62d79786 "oracle()" --rpc-url https://mainnet.base.org

@@ -3,7 +3,7 @@ title: Smart Contracts
 description: All 10 DPX on-chain contracts deployed on Base mainnet (chainId 8453) — addresses, roles, ABIs, and key functions.
 ---
 
-DPX is deployed on **Base mainnet** (chainId 8453). All contracts are verified on Sourcify / Base Blockscout. The settlement router enforces all fees on-chain — agents cannot submit settlements at rates different from what the oracle quoted.
+DPX is deployed on **Base mainnet** (chainId 8453). The compliance contracts are verified on Sourcify; the settlement router v2.0 source is not yet verified on Basescan. The settlement router enforces all fees on-chain — agents cannot submit settlements at rates different from what the oracle quoted.
 
 Contract addresses are also returned by the `/manifest` endpoint and are always canonical.
 
@@ -11,17 +11,26 @@ Contract addresses are also returned by the `/manifest` endpoint and are always 
 
 ## Deployed Contracts
 
-### Settlement & Stability
+DPX is a payment rail. It moves stablecoins that other firms issue (USDC, EURC) from payer to recipient, and it does not issue a stablecoin, hold reserves or run a basket.
+
+### Payment rail
 
 | Contract | Address | Role |
 |---|---|---|
-| DPX Token (V3) | `0x7A62dEcF6936675480F0991A2EF4a0d6f1023891` | Upgradeable ERC-20 · protocol license fee on every transfer |
-| StabilityFeeController | `0xda8aA06cDa9D06001554d948dA473EBe5282Ea17` | PID-controlled stability mechanism |
-| BasketPegManager | `0xB5071fA48B92e3652701053eEd8826ab94014AaA` | Multi-currency basket · USD / EUR / GBP / JPY / CNY |
+| DPXSettlementRouter v2.0 | `0xe333551E18ef0471A71d7e8e761212766aa5AD4f` | Single settlement entry point · enforces all fees on-chain |
 | ESGOracle | `0x7717e89bC45cBD5199b44595f6E874ac62d79786` | On-chain ESG score storage · 6 providers · per-company scoring |
 | ESGRedistribution | `0x4F3741252847E4F07730c4CEC3018b201Ac6ce87` | Bad-actor fee redistribution · 10 industry buckets |
-| PolicyManager | `0x741f3179786d9f72e134BdC699D6604eaB250D6E` | Governance · basket and fee policy control |
-| DPXSettlementRouter v2.0 | `0xe333551E18ef0471A71d7e8e761212766aa5AD4f` | Single settlement entry point · enforces all fees on-chain |
+
+### Legacy contracts (not used for payments)
+
+These were deployed for DPX's earlier design, a basket-pegged token. They are not part of the payment rail: no settlement touches them, and the Stability Oracle no longer adjusts them.
+
+| Contract | Address | Status |
+|---|---|---|
+| DPX Token (V3) | `0x7A62dEcF6936675480F0991A2EF4a0d6f1023891` | Legacy · not in the payment flow |
+| StabilityFeeController | `0xda8aA06cDa9D06001554d948dA473EBe5282Ea17` | Legacy · not adjusted |
+| BasketPegManager | `0xB5071fA48B92e3652701053eEd8826ab94014AaA` | Legacy · not adjusted; DPX is not basket backed |
+| PolicyManager | `0x741f3179786d9f72e134BdC699D6604eaB250D6E` | Legacy |
 
 ### Compliance (deployed 2026-05-14)
 
@@ -35,39 +44,9 @@ Contract addresses are also returned by the `/manifest` endpoint and are always 
 
 ---
 
-## DPX Token (V3)
+## Legacy contracts
 
-**Address:** `0x7A62dEcF6936675480F0991A2EF4a0d6f1023891`
-
-Upgradeable ERC-20 (`DOVPAXBRANCHUpgradeableV3`) with a protocol license fee enforced on every transfer. The license fee is immutable and cannot be disabled — it funds protocol development and is separate from settlement fees.
-
-| Function | Description |
-|---|---|
-| `transfer(to, amount)` | Standard ERC-20 transfer — license fee applied automatically |
-| `approve(spender, amount)` | Standard ERC-20 approval |
-| `balanceOf(address)` | Token balance query |
-
----
-
-## StabilityFeeController
-
-**Address:** `0xda8aA06cDa9D06001554d948dA473EBe5282Ea17`
-
-PID (Proportional-Integral-Derivative) controlled stability mechanism. Monitors peg deviation and adjusts fee parameters in response to real-time stability signals from the oracle. Works in conjunction with the PolicyManager — the PolicyManager sets governance bounds; the StabilityFeeController operates within them.
-
-| Function | Description |
-|---|---|
-| `computeFee(sender, recipient, amount)` | Returns `(feeAmount, licenseFeeAmount)` for a transfer |
-
-### Fee parameters (current)
-
-| Parameter | Description |
-|---|---|
-| `coreFeeBps` | Core settlement fee — published on-chain |
-| `fxFeeBps` | FX conversion fee — published on-chain |
-| `esgDivisor` | ESG fee denominator — formula: `(100 - score) / esgDivisor` |
-| `ESG_MAX_BPS` | Maximum ESG fee in basis points |
-| License fee | Immutable — enforced in DPX Token |
+The DPX Token (V3), StabilityFeeController, BasketPegManager and PolicyManager belong to DPX's earlier basket-pegged design. DPX does not issue a stablecoin and is not basket backed. Settlements go through the router in the stablecoin the payer sends, and these contracts take no part.
 
 ---
 
@@ -96,26 +75,6 @@ uint256 net     = grossAmount - coreFee - fxFee - esgFee;
 ```
 
 The `/verify-fees` endpoint calls `previewFees()` to confirm on-chain fees match the oracle quote before settlement execution.
-
----
-
-## BasketPegManager
-
-**Address:** `0xB5071fA48B92e3652701053eEd8826ab94014AaA`
-
-Manages the multi-currency basket backing DPX. Tracks weights across USD, EUR, GBP, JPY, and CNY. Computes the on-chain basket value and compares to oracle-reported value — if divergence exceeds peg tolerance, a peg alert is raised.
-
-Basket adjustments are proposed by the Stability Oracle's recommendation engine and executed only after PolicyManager governance approval.
-
-Currency weights are modelled on IMF SDR pool recommendations.
-
-| Currency | Role |
-|---|---|
-| USD | Primary reserve anchor |
-| EUR | European exposure |
-| GBP | UK exposure |
-| JPY | Asia-Pacific exposure |
-| CNY | Emerging market exposure |
 
 ---
 
@@ -175,33 +134,13 @@ Every redistribution is recorded on-chain via `RedistributionExecuted` event —
 
 ---
 
-## PolicyManager
+## How fees are enforced
 
-**Address:** `0x741f3179786d9f72e134BdC699D6604eaB250D6E`
-
-On-chain governance for basket and fee policy. The Stability Oracle's recommendation engine proposes adjustments — the PolicyManager enforces hard constraints on those proposals:
-
-- Maximum adjustment magnitude per cycle
-- Cooling periods between successive changes
-- Circuit breaker: halts all adjustments under extreme instability conditions
-- Quorum requirements for program address changes
-
-The PolicyManager is the only contract authorised to update ESGRedistribution program addresses or BasketPegManager currency weights.
-
----
-
-## Hybrid Architecture
-
-DPX uses a hybrid fee enforcement model:
-
-- **License fee** — enforced in the DPX Token contract on every transfer
-- **Core, FX, and ESG fees** — enforced in DPXSettlementRouter
+- **Core, ESG and license fees** — enforced in DPXSettlementRouter, in the same stablecoin as the payment
 - **ESG scoring** — stored in ESGOracle, aggregated in ESGRedistribution
 - **Bad-actor redistribution** — enforced in ESGRedistribution (not discretionary)
-- **Basket integrity** — enforced in BasketPegManager
-- **Governance bounds** — enforced in PolicyManager
 
-This separation allows settlement router fees to be updated via PolicyManager governance without touching the token contract. Integrators interact with the router only — never the token contract directly.
+Integrators interact with the router only.
 
 ---
 
