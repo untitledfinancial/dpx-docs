@@ -1,9 +1,9 @@
 ---
 title: MCP — Connect Claude
-description: 113 tools for Claude Desktop and Cursor — add payments, AML screening, compliance verification, oracle-gated settlement, and live macro intelligence to any AI agent in minutes.
+description: 114 tools for Claude Desktop and Cursor — add payments, AML screening, compliance verification, oracle-gated settlement, and live macro intelligence to any AI agent in minutes.
 ---
 
-The DPX MCP server gives any AI agent native access to payments, compliance, and intelligence infrastructure — without writing HTTP calls or managing auth. 113 tools covering: agent-to-agent payments, AML and sanctions screening, FATF R.16 counterparty verification, oracle-gated settlement, ESG scoring, x402 intelligence endpoints, multi-stablecoin routing, Mercury banking, Ramp card integration, FX corridor intelligence, macro intelligence briefings, network topology, butterfly effect cascade analysis, AP2-compatible agent mandate management, and KYA (Know Your Agent) identity. Works with Claude Desktop, Cursor, and any MCP-compatible host. No API key. No browser. No copy-paste.
+The DPX MCP server gives any AI agent native access to payments, compliance, and intelligence infrastructure — without writing HTTP calls or managing auth. 114 tools covering: agent-to-agent payments, AML and sanctions screening, FATF R.16 counterparty verification, oracle-gated settlement, ESG scoring, x402 intelligence endpoints, multi-stablecoin routing, Mercury banking, Ramp card integration, FX corridor intelligence, macro intelligence briefings, network topology, butterfly effect cascade analysis, AP2-compatible agent mandate management, and KYA (Know Your Agent) identity. Works with Claude Desktop, Cursor, and any MCP-compatible host. No API key. No browser. No copy-paste.
 
 **Also available on [Smithery](https://smithery.ai/server/@untitledfinancial/dpx-mcp)** — install with one click from the Smithery marketplace.
 
@@ -20,7 +20,7 @@ npx @untitledfinancial/dpx-mcp
 
 Or install from [Smithery](https://smithery.ai/server/@untitledfinancial/dpx-mcp) with one click.
 
-The local package currently exposes 89 tools (version 2.6.1; checked by running it) — parity work is ongoing against the hosted server's 113. For the full catalog today, use the [remote connector](#connect-via-claudeai-claude-mobile-or-claude-code-remote---no-install) below instead of the local install.
+The local package currently exposes 89 tools (version 2.6.1; checked by running it) — parity work is ongoing against the hosted server's 114. For the full catalog today, use the [remote connector](#connect-via-claudeai-claude-mobile-or-claude-code-remote---no-install) below instead of the local install.
 
 ## Configure Claude Desktop
 
@@ -88,7 +88,7 @@ Contact [case@untitledfinancial.com](mailto:case@untitledfinancial.com) for an A
 
 This works today on any Claude plan — Free, Pro, Max, Team, or Enterprise. It's separate from (and doesn't require) a listing in Anthropic's official connectors directory.
 
-## Available tools (113)
+## Available tools (114)
 
 ### Settlement & Oracle
 
@@ -340,8 +340,9 @@ stdio (JSON-RPC 2.0). All tool logging goes to stderr; stdout is reserved for th
 | `flow_check` | **Single pre-flight call** — runs oracle check, compliance screen, and stablecoin routing in parallel. Returns `decision` (PROCEED/HOLD/BLOCKED), recommended token, estimated net received, and a ready-to-use `settleBody`. Replaces the 3-step agent loop. |
 | `batch_settle` | Submit up to 50 settlements in one call. Runs concurrently — one failure does not block others. Returns `summary` (total/succeeded/failed) and per-item results. |
 | `invoice.create` | Create an agent-to-agent invoice. Returns an `invoiceId` and `payUrl`. Agent B calls `invoice.pay` to settle. Expires after configurable TTL (default 24h). Free. |
-| `invoice.get` | Retrieve an invoice by ID — check status (OPEN/PAID/EXPIRED), amount, and expiry before paying. Free. |
-| `invoice.pay` | Pay an invoice by ID. Retrieves the invoice, executes settlement, and marks it PAID. In sandbox mode returns a simulated receipt; live mode returns on-chain execution parameters. |
+| `invoice.get` | Retrieve an invoice by ID — check status (OPEN/AWAITING_PAYMENT/PAID/EXPIRED), amount, and expiry before paying. `PAID` means the payment was confirmed on Base. Free. |
+| `invoice.pay` | Pay an invoice by ID. Runs the settlement checks; live mode returns on-chain execution parameters and the invoice becomes AWAITING_PAYMENT. Sandbox mode returns a simulated receipt and marks it PAID. |
+| `invoice.confirm` | After broadcasting the parameters, pass the transaction hash. DPX verifies it on Base and marks the invoice PAID only if it paid the recipient as quoted. Free. |
 | `settle.subscribe` | Register a webhook callback for `settlement.completed` events. Delivers HMAC-signed POSTs with 3× retry. Returns `webhookSecret` once — store immediately. Free. |
 
 ### FX Intelligence (3 tools)
