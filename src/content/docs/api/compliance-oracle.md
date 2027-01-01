@@ -8,7 +8,7 @@ Multi-layer compliance oracle running before every payment: sanctions screening,
 **Base URL:** `https://compliance.untitledfinancial.com`
 
 :::caution[What "compliant" and "SATISFIED" mean in responses]
-Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act is not yet in effect (no later than January 18, 2027). Your own compliance team remains responsible for the decision to settle.
+Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act applies from January 18, 2027, and these fields do not state that any stablecoin is a permitted payment stablecoin. Your own compliance team remains responsible for the decision to settle.
 :::
 
 :::note
@@ -233,7 +233,7 @@ Machine-readable schema.
 | FATF R16 (June 2025) | ✅ Satisfied when LEI match or score ≥ 75 |
 | SEPA VoP (Oct 2025) | ✅ Name matching + LEI verification |
 | EU Transfer of Funds Regulation (Travel Rule) | Automated identity-data check |
-| US GENIUS Act (not yet in effect) | Automated checks mapped to its AML and identity requirements |
+| US GENIUS Act (applies from January 18, 2027) | Automated checks mapped to its AML and identity requirements |
 | MiFID II | Counterparty identity audit trail (record only) |
 
 ---
@@ -527,7 +527,7 @@ Returns 16 events with: framework, event name, effective date, jurisdictions, su
 | MiCA | White paper, authorisation and CASP obligations |
 | SFDR | Article 8/9 fund classification, PAI indicators |
 | CSRD | Audit trail, double materiality, value chain |
-| GENIUS Act | Issuer licensing, reserve and monthly attestation requirements (effective no later than 2027-01-18) |
+| GENIUS Act | Issuer licensing, reserve and monthly attestation requirements (applies from 2027-01-18) |
 
 ---
 
