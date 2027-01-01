@@ -105,7 +105,7 @@ Several layers work together to make DPX genuinely agent-native rather than just
 
 The Settlement Agent applies this automatically on `POST /settle`. For direct integrations, the recommendation is in every quote response.
 
-**The compliance layer runs automatically with no human step.** Every settlement triggers five layers of screening before execution: on-chain enrichment, sanctions check, behavioural profiling against the wallet's own baseline, graph risk from direct counterparty relationships, and network proximity risk propagated from the broader agent ecosystem. Ambiguous decisions route through an AI synthesis layer. Results are attested on-chain. An agent receives a fully compliant settlement or a structured rejection with reasoning — it never routes compliance questions to a human team.
+**The compliance layer runs automatically with no human step.** Every settlement triggers five layers of screening before execution: on-chain enrichment, sanctions check, behavioural profiling against the wallet's own baseline, graph risk from direct counterparty relationships, and network proximity risk propagated from the broader agent ecosystem. Ambiguous decisions route through an AI synthesis layer. Results are attested on-chain. An agent receives a settlement that passed DPX's automated checks, or a structured rejection with reasoning — it never routes compliance questions to a human team.
 
 **Verification of Payee runs on every payment.** Before settlement, the counterparty's identity is checked against the GLEIF LEI registry. An exact LEI match is the strongest signal — name matching is a fallback. Gray-zone results include a structured AI assessment of the most likely cause of any discrepancy. FATF Recommendation 16 satisfied.
 

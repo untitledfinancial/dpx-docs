@@ -8,7 +8,7 @@ The Financial Action Task Force (FATF) sets the global standard for [anti-money 
 **This page explains DPX's position on the two FATF requirements institutional clients ask about first.**
 
 :::caution[What "compliant" and "SATISFIED" mean in responses]
-Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act is not yet in effect (no later than January 18, 2027). Your own compliance team remains responsible for the decision to settle.
+Fields such as `compliant`, `geniusCompliant`, `micaCompliant`, `status: "SATISFIED"` and `regulatoryNote` report that DPX's automated checks for that framework passed. They are not a legal determination, a certification, a licence or a regulatory approval, and DPX holds none of those. The GENIUS Act applies from January 18, 2027, and these fields do not state that any stablecoin is a permitted payment stablecoin. Your own compliance team remains responsible for the decision to settle.
 :::
 
 ## FATF Recommendation 15 — Virtual Assets

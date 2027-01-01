@@ -29,7 +29,7 @@ Contract addresses are also returned by the `/manifest` endpoint and are always 
 |---|---|---|
 | DPXEntityRegistry | `0xF18313e708cFf6d80b6123De972290246543cC94` | On-chain wallet → LEI registry · source of truth for VoP |
 | DPXVerificationOfPayee | `0xB594604c8b46C7EcFa19C485B35F43A04f6DAcbf` | On-chain VoP attestations · FATF R16 · called by settlement contracts |
-| DPXCompliance | `0x2F05608dbb71E96e308487DD30F7f59822c66e2B` | Composite compliance primitive · FATF R16 / MiCA / GENIUS Act |
+| DPXCompliance | `0x2F05608dbb71E96e308487DD30F7f59822c66e2B` | Composite compliance check record · mapped to FATF R16 / MiCA / GENIUS Act |
 
 **Base Blockscout:** [base.blockscout.com](https://base.blockscout.com) → search any address above to verify deployment and inspect transactions.
 
@@ -246,7 +246,7 @@ Issues on-chain VoP attestations after each oracle check. Settlement contracts c
 **Address:** `0x2F05608dbb71E96e308487DD30F7f59822c66e2B`  
 **Verified:** [Sourcify](https://repo.sourcify.dev/8453/0x2F05608dbb71E96e308487DD30F7f59822c66e2B)
 
-Composite compliance primitive — the single integration point for any external protocol (DEX, lending market, DAO treasury, TMS) that needs a FATF R16 / MiCA / GENIUS Act proof on-chain.
+Composite compliance primitive — the single integration point for any external protocol (DEX, lending market, DAO treasury, TMS) that needs an on-chain record of DPX's automated checks mapped to FATF R16, MiCA and the GENIUS Act. The record is a check result, not a licence, certification or legal determination.
 
 | Function | Description |
 |---|---|

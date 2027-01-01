@@ -237,4 +237,4 @@ See [FATF & Travel Rule](/protocol/fatf-compliance) for the international compli
 - [FinCEN Guidance FIN-2019-G001 — Application of BSA to CVCs](https://www.fincen.gov/sites/default/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf)
 - [IVMS 101 Standard — intervasp.org](https://intervasp.org/)
 - [FATF & Travel Rule](/protocol/fatf-compliance) — international VoP and FATF R16
-- [Regulatory Positioning](/protocol/regulatory) — MiCA, GENIUS Act, CLARITY Act alignment
+- [Regulatory Positioning](/protocol/regulatory) — MiCA and GENIUS Act positioning (the CLARITY Act is a bill, not law)

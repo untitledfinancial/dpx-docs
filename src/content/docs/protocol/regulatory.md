@@ -1,6 +1,6 @@
 ---
 title: Regulatory Positioning
-description: How DPX maps to EU MiCA, SFDR, CSRD, UK FCA/PRA and US OCC frameworks, and what DPX does and does not hold (no licence, authorisation or certification) — for institutional holders and counterparties.
+description: How DPX maps to EU MiCA, SFDR, CSRD, UK FCA/PRA and US GENIUS Act and OCC frameworks, and what DPX does and does not hold (no licence, authorisation or certification) — for institutional holders and counterparties.
 ---
 
 DPX was designed to meet institutional regulatory requirements across all three major markets. This page summarises the relevant frameworks and DPX's position under each.
@@ -11,18 +11,11 @@ DPX was designed to meet institutional regulatory requirements across all three 
 
 ### MiCA — Markets in Crypto-Assets Regulation
 
-[MiCA](https://alternativeassetliteracy.com/glossary.html#mica-markets-in-crypto-assets) Title III entered full application in June 2024. It establishes the authorisation and operating requirements for stablecoin issuers in the EU.
+MiCA sets authorisation rules for issuers of e-money tokens (EMTs) and asset-referenced tokens (ARTs), and for crypto-asset service providers (CASPs). Its stablecoin titles have applied since 30 June 2024 and the rest since 30 December 2024.
 
-DPX's protocol architecture is **designed with MiCA's reserve-of-assets requirements for asset-referenced tokens (Article 36) in mind**. The key obligations — and DPX's current position on each — are:
+The DPX settlement router settles in stablecoins that other firms issue, such as USDC and EURC, which Circle issues in the EU as e-money tokens under MiCA. DPX does not issue those tokens, hold their reserves or redeem them: redemption is between a holder and the token's issuer. DPX does not hold customer funds, because the payer signs each settlement from their own wallet.
 
-| Requirement | DPX Status |
-|---|---|
-| Minimum 30% liquid asset reserve | Roadmap — reserve structure will be established as settlement volume scales |
-| Independent custody of reserve assets | Architecture supports independent custody; implementation pending |
-| Prohibition on lending reserve assets | Enforced at protocol level — reserve assets are not lent |
-| Redemption at par on demand | Designed into the settlement router |
-
-DPX is currently in **beta** and does not yet hold a MiCA authorisation. Institutional partners in the EU should treat DPX as a pre-authorisation protocol built to the MiCA standard — not as a currently authorised e-money token issuer. MiCA authorisation is a roadmap milestone, not a current status. Compliance screening results from the DPX oracles are automated checks mapped to a framework; they are not a certification, a licence or a legal opinion.
+DPX is in **beta** and holds no MiCA authorisation. Whether any part of DPX's service needs CASP authorisation in the EU is a question for EU counsel, and DPX does not claim an exemption. Compliance screening results from the DPX oracles, including the `micaCompliant` field, are automated checks mapped to a framework; they are not a certification, a licence, an authorisation or a legal opinion.
 
 For EU institutions beginning regulatory due diligence, apply via the [beta access page](/beta) to request the current compliance roadmap documentation.
 
@@ -120,11 +113,27 @@ Group classification is decided by each bank and its supervisor. **DPX does not 
 
 ## United States
 
+### GENIUS Act — Payment Stablecoins
+
+The GENIUS Act (Public Law 119-27, signed 18 July 2025) applies from **18 January 2027**. It allows only permitted payment stablecoin issuers, approved by a federal regulator or under a certified state regime, to issue payment stablecoins in the US, and it sets reserve, redemption and reporting rules for those issuers. The OCC (October 2026) and the FDIC (December 2026) have issued final rules for the issuers they supervise.
+
+From 18 July 2028, digital asset service providers may not offer or sell to people in the US a payment stablecoin that a permitted issuer did not issue, subject to the Act's rules for foreign issuers. Treasury has proposed rules on foreign-issued stablecoins that may apply from 18 January 2027.
+
+| Point | DPX's position |
+|---|---|
+| Issuing payment stablecoins | The DPX settlement router does not issue payment stablecoins. It settles in stablecoins issued by others, such as USDC. |
+| Permitted issuer status | DPX is not a permitted payment stablecoin issuer. |
+| Which stablecoins are permitted | DPX responses do not state that any stablecoin is a permitted payment stablecoin. Check an issuer's approval with its regulator. |
+| Service provider rules | Whether DPX is a digital asset service provider under the Act is a question for US counsel. The Act excludes some software and protocol activity; DPX does not claim an exclusion. |
+| `geniusCompliant` field | Reports DPX's automated Verification of Payee check. It is not a GENIUS Act determination. |
+
+---
+
 ### OCC Interpretive Letters
 
 The OCC issued Interpretive Letter #1174 in January 2021, addressing national banks' authority to hold reserve assets for stablecoin issuers and to use stablecoins and independent node verification networks for payment activities, and later letters on bank crypto-asset activities. These letters concern the banks' own authority.
 
-Whether a particular bank may use DPX depends on that bank's own legal, compliance and risk assessment. DPX provides no legal opinion and has no regulatory clearance of its own. DPX's architecture is designed toward MiCA Article 36 alignment as an EU-equivalent pathway; that is a design aim, not a status.
+Whether a particular bank may use DPX depends on that bank's own legal, compliance and risk assessment. DPX provides no legal opinion and has no regulatory clearance of its own.
 
 ---
 
@@ -177,7 +186,7 @@ The system maintains a live compliance knowledge base tracking open and resolved
 | Area | Status | Notes |
 |---|---|---|
 | FATF Travel Rule (Rec. 16) | Automated check live | Verification of Payee runs on every payment through the DPX Compliance Oracle with an on-chain attestation; this is a check, not a regulatory determination |
-| MiCA Title III authorisation and white paper | Roadmap | No authorisation held |
+| MiCA and GENIUS Act status of DPX's service | Counsel review | No authorisation or approval held; DPX does not issue the stablecoins it settles |
 | BofE stablecoin rules (UK) | Monitoring | Ownership caps and reserve requirements under active revision — May 2026 |
 | OFAC SDN screening | Documented | Institutional integrators required to screen; architecture supports allowlist |
 | SFDR PAI reporting format | Roadmap | Data exists; SFDR-formatted output in development |

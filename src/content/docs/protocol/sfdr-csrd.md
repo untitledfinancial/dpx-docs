@@ -77,6 +77,8 @@ Every DPX settlement produces a compliance record that includes:
 }
 ```
 
+The `fatfR16Compliant`, `micaCompliant` and `geniusCompliant` fields report DPX's automated FATF R16 Verification of Payee check. They are not a licence, certification or legal determination, and they do not state that any stablecoin is a permitted payment stablecoin (GENIUS Act, from January 18, 2027) or an authorised e-money token (MiCA).
+
 ### PAI indicator mapping
 
 DPX maps its ESG scoring dimensions to the SFDR Annex I Principal Adverse Impact indicators:
