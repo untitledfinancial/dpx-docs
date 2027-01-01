@@ -3,6 +3,11 @@ title: Changelog
 description: Notable fixes and additions to DPX, dated.
 ---
 
+## 2027-01-01
+
+- **Invoices now show `PAID` only after the payment is confirmed on Base.** `POST /invoice/{id}/pay` used to mark an invoice paid as soon as it issued execution parameters, before any money moved, and also when a settlement was held for review. Live invoices now move to `AWAITING_PAYMENT`; the payer sends the transaction hash to the new `POST /invoice/{id}/confirm`, and DPX checks the transaction on-chain before marking the invoice paid. Held and review results leave the invoice `OPEN`. Sandbox invoices are unchanged. See [Agent-to-agent payments](/guides/agent-to-agent-payments).
+- **Added the MCP tool `invoice.confirm`** to the hosted MCP server. The local npm package gets it in its next release.
+
 ## 2026-11-11
 
 - **Added `GET /v1/intelligence/schema`** — a free, machine-readable description of every Intelligence endpoint: price, output fields, and the quality contract it is held to. See [Endpoint schema and quality contract](/api/intelligence-api#endpoint-schema-and-quality-contract).

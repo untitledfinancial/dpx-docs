@@ -3,7 +3,7 @@ title: Agent-to-agent payments
 description: How two autonomous agents can exchange value end-to-end — no human, no bank account, no API key.
 ---
 
-The invoice protocol makes agent-to-agent payment a two-call operation. Agent A creates an invoice. Agent B pays it. Both sides are autonomous — no human approval, no shared credentials, no out-of-band coordination.
+The invoice protocol makes agent-to-agent payment a short, fully autonomous exchange. Agent A creates an invoice. Agent B pays it from its own wallet and reports the transaction. Both sides are autonomous — no human approval, no shared credentials, no out-of-band coordination.
 
 This is the clearest expression of what DPX is for.
 
@@ -22,11 +22,17 @@ Agent A                              Agent B
   │                                    │  (verify amount + description)
   │                                    │
   │                        POST /invoice/{id}/pay
+  │                                    │  (execution parameters; invoice AWAITING_PAYMENT)
   │                                    │
-  │  ◄── receipt (settlementId, txHash, aiDecision)
+  │                     signs + broadcasts from its own wallet
+  │                                    │
+  │                      POST /invoice/{id}/confirm { txHash }
+  │                                    │  (verified on Base; invoice PAID)
+  │                                    │
+  │  ◄── GET /invoice/{id}: PAID, with txHash
 ```
 
-No wallet needed for Agent A. No API key needed for Agent B. The compliance screen and oracle gate run automatically at pay time.
+No wallet needed for Agent A. No API key needed for Agent B. The compliance screen and oracle gate run automatically at pay time. DPX never holds funds: Agent B broadcasts the payment itself, and the invoice shows `PAID` only once that transaction is confirmed on Base.
 
 ---
 
@@ -51,6 +57,8 @@ Agent B (receives the invoiceId):
 ```
 Check invoice dpx-inv-abc123 and pay it if the amount and description look legitimate.
 ```
+
+In live mode `invoice.pay` returns execution parameters. Once Agent B has broadcast them, it calls `invoice.confirm` with the transaction hash, and the invoice shows `PAID` after DPX verifies the payment on Base.
 
 ---
 
@@ -85,7 +93,7 @@ Response:
   "lineItems": [{ "description": "Batch processing, 500K records", "quantity": 1, "unitPrice": 5000 }],
   "payUrl": "https://agent.untitledfinancial.com/invoice/dpx-inv-abc123/pay",
   "viewUrl": "https://agent.untitledfinancial.com/widgets/invoice?id=dpx-inv-abc123",
-  "status": "pending",
+  "status": "OPEN",
   "expiresAt": "2026-07-25T20:00:00.000Z"
 }
 ```
@@ -94,7 +102,7 @@ Response:
 
 ### Reconciling a paid invoice against your own records
 
-Once an invoice is paid, `GET /invoice/{id}/reconciliation` joins it with the full on-chain settlement record — amounts, fees, tx hash, oracle/ESG attestation at time of settlement — into one export your own AP/ERP system can match against `externalReference`:
+Once an invoice is paid (confirmed on Base, or a sandbox invoice), `GET /invoice/{id}/reconciliation` joins it with the full on-chain settlement record — amounts, fees, tx hash, oracle/ESG attestation at time of settlement — into one export your own AP/ERP system can match against `externalReference`:
 
 ```bash
 curl https://agent.untitledfinancial.com/invoice/dpx-inv-abc123/reconciliation
@@ -133,17 +141,41 @@ curl -X POST https://agent.untitledfinancial.com/invoice/dpx-inv-abc123/pay \
   }'
 ```
 
-Response:
+Response (sandbox shown; a sandbox invoice shows `PAID` straight away because no real money moves):
 ```json
 {
-  "settlementId": "dpx_abc123...",
-  "status": "sandbox",
-  "netAmount": 4917.5,
-  "aiDecision": "EXECUTE",
-  "aiConfidence": 0.96,
-  "txHash": null
+  "invoiceId": "dpx-inv-abc123",
+  "invoiceStatus": "PAID",
+  "settlement": {
+    "settlementId": "dpx_abc123...",
+    "status": "sandbox",
+    "netAmount": 4917.5,
+    "aiDecision": "EXECUTE",
+    "aiConfidence": 0.96
+  }
 }
 ```
+
+In live mode the settlement comes back `authorized` with `settlement.execution` (router address, token, amounts, quote ID) and the invoice moves to `AWAITING_PAYMENT`. Issuing the parameters does not mark the invoice paid. Calling `/pay` again while the quote is still valid returns `409` rather than a second set of parameters.
+
+### Agent B — confirm the payment
+
+After signing and broadcasting `settlement.execution` (`approve()` then `router.settle()`), send the transaction hash:
+
+```bash
+curl -X POST https://agent.untitledfinancial.com/invoice/dpx-inv-abc123/confirm \
+  -H "Content-Type: application/json" \
+  -d '{ "txHash": "0x..." }'
+```
+
+DPX reads the transaction from Base itself and marks the invoice `PAID` only if it succeeded, has at least 2 confirmations, went through the DPX router with the quote issued for this invoice, and paid the recipient at least the quoted net amount. Responses:
+
+| Status | Meaning |
+|---|---|
+| `200` | `confirmed: true` — invoice is `PAID`; includes `txHash` and `txExplorerUrl`. Calling again with the same hash returns the same result. |
+| `202` | Not final yet (not mined, or too few confirmations) — `reason` says which; call again shortly with the same hash. |
+| `422` | The transaction doesn't pay this invoice (reverted, wrong router or quote, wrong recipient or token, or short) — `reason` says which. |
+| `409` | No payment parameters were issued yet, or the invoice was already paid by a different transaction. |
 
 ---
 
@@ -176,7 +208,13 @@ receipt = httpx.post(f"{AGENT}/invoice/{invoice_id}/pay", json={
     "sandbox": True,
 }).json()
 
-print(f"Paid: {receipt['settlementId']}  decision={receipt['aiDecision']}")
+settlement = receipt["settlement"]
+print(f"Settlement {settlement['settlementId']}  decision={settlement['aiDecision']}  invoice={receipt['invoiceStatus']}")
+
+# Live mode: invoiceStatus is AWAITING_PAYMENT. Agent B signs and broadcasts
+# settlement["execution"] from its own wallet, then reports the transaction:
+# confirm = httpx.post(f"{AGENT}/invoice/{invoice_id}/confirm", json={"txHash": tx_hash}).json()
+# print(confirm["confirmed"], confirm.get("reason"))
 ```
 
 ---
@@ -212,10 +250,10 @@ else:
     # 3. Record against policy ledger
     httpx.post(f"{POLICY}/policy/{policy_id}/record", json={
         "amount": 5000,
-        "settlementId": receipt["settlementId"],
+        "settlementId": receipt["settlement"]["settlementId"],
         "purpose": "vendor-invoice",
     })
-    print(f"Paid and recorded: {receipt['settlementId']}")
+    print(f"Paid and recorded: {receipt['settlement']['settlementId']}")
 ```
 
 ---
