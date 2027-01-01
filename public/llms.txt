@@ -5,6 +5,7 @@
 - First settlement (no payment): `GET https://agent.untitledfinancial.com/try` (free sandbox; `POST /settle` is the live, paid path)
 - Full autonomous guide: `https://docs.untitledfinancial.com/agent-entry`
 - A2A Agent Card: `GET https://agent.untitledfinancial.com/.well-known/agent.json`
+- x402 payment discovery: `GET https://intelligence.untitledfinancial.com/.well-known/x402`
 - MCP (if MCP-compatible host): `npx @untitledfinancial/dpx-mcp`
 - No API key required for discovery and sandbox
 - x402 USDC payment required for live settlements (Base mainnet, chainId 8453)

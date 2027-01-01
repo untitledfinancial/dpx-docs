@@ -129,7 +129,7 @@ On-chain storage and verification of ESG scores. The ESG Oracle service posts sc
 
 | Setting | Value |
 |---|---|
-| Oracle updater | `0x4fb89aC30e70f041CebaF814C08a1A2cf3f808C1` |
+| Oracle updater | `0x<oracle-updater-address>` |
 | Registered providers | WorldBank · UN · ClimateMonitor · IMF · OECD · SEC |
 
 | Function | Description |

@@ -65,7 +65,7 @@ SANDBOX=true
 ## Example output
 
 ```
-CDP Wallet   0x96ea0d8bcF5bc4007D5919EA2a134c3a347dE8eb
+CDP Wallet   0x<your-wallet-address>
 AgentKit     initialized ✓
 
 ── Discovery ─────────────────────────────────
